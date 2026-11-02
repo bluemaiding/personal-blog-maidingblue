@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const dir = "posts";
+const sourceMap = fs.existsSync('_article-sources.json') ? JSON.parse(fs.readFileSync('_article-sources.json', 'utf8')).articles : {};
 
 function decode(s) {
   return s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&apos;/g, "'")
@@ -33,6 +34,7 @@ for (const f of files) {
   out.push({
     id,
     title,
+    sourceFormat: (html.match(/<meta name="source-format" content="(markdown|docx|text)">/) || [])[1] || sourceMap[id] || 'unknown',
     year: year || "",
     category: category || "",
     lang: /^English/.test(langLabel || "") ? "en" : "zh",

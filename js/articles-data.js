@@ -4,6 +4,7 @@ const BLOG_ARTICLES = [
   {
     "id": 67,
     "title": "关于给自己做加减法的一点思考",
+    "sourceFormat": "markdown",
     "year": "2026",
     "category": "碎碎念",
     "lang": "zh",
@@ -14,6 +15,7 @@ const BLOG_ARTICLES = [
   {
     "id": 66,
     "title": "读《我们仨》",
+    "sourceFormat": "docx",
     "year": "2026",
     "category": "随笔",
     "lang": "zh",
@@ -24,6 +26,7 @@ const BLOG_ARTICLES = [
   {
     "id": 65,
     "title": "大一总结",
+    "sourceFormat": "markdown",
     "year": "2026",
     "category": "年度总结",
     "lang": "zh",
@@ -34,6 +37,7 @@ const BLOG_ARTICLES = [
   {
     "id": 64,
     "title": "中考 + 高一总结",
+    "sourceFormat": "docx",
     "year": "2023",
     "category": "年度总结",
     "lang": "zh",
@@ -44,6 +48,7 @@ const BLOG_ARTICLES = [
   {
     "id": 63,
     "title": "谁守望谁？——《麦田里的守望者》中\"守望者\"意象的重释",
+    "sourceFormat": "docx",
     "year": "2026",
     "category": "学术性论文",
     "lang": "zh",
@@ -54,6 +59,7 @@ const BLOG_ARTICLES = [
   {
     "id": 62,
     "title": "两种\"伟大\"的歧途：《了不起的盖茨比》与《远大前程》中\"Great\"寓意的再审视",
+    "sourceFormat": "docx",
     "year": "2026",
     "category": "学术性论文",
     "lang": "zh",
@@ -64,6 +70,7 @@ const BLOG_ARTICLES = [
   {
     "id": 61,
     "title": "作文《这样的人，让我（敬佩）》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -74,6 +81,7 @@ const BLOG_ARTICLES = [
   {
     "id": 60,
     "title": "原来如此",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -84,6 +92,7 @@ const BLOG_ARTICLES = [
   {
     "id": 59,
     "title": "鸢尾花开的夏天",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -94,6 +103,7 @@ const BLOG_ARTICLES = [
   {
     "id": 57,
     "title": "夜",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "随笔",
     "lang": "zh",
@@ -104,6 +114,7 @@ const BLOG_ARTICLES = [
   {
     "id": 56,
     "title": "小城日落",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -114,6 +125,7 @@ const BLOG_ARTICLES = [
   {
     "id": 55,
     "title": "细微之处见真情（原版）",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -124,6 +136,7 @@ const BLOG_ARTICLES = [
   {
     "id": 54,
     "title": "细微之处见真情",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -134,6 +147,7 @@ const BLOG_ARTICLES = [
   {
     "id": 53,
     "title": "武汉，我们想你",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "随笔",
     "lang": "zh",
@@ -144,6 +158,7 @@ const BLOG_ARTICLES = [
   {
     "id": 52,
     "title": "《时光事》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -154,6 +169,7 @@ const BLOG_ARTICLES = [
   {
     "id": 51,
     "title": "《雨》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -164,6 +180,7 @@ const BLOG_ARTICLES = [
   {
     "id": 50,
     "title": "《缘》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -174,6 +191,7 @@ const BLOG_ARTICLES = [
   {
     "id": 49,
     "title": "温情让美好长久",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -184,6 +202,7 @@ const BLOG_ARTICLES = [
   {
     "id": 48,
     "title": "死侍",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -194,6 +213,7 @@ const BLOG_ARTICLES = [
   {
     "id": 46,
     "title": "书斋铭",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "随笔",
     "lang": "zh",
@@ -204,6 +224,7 @@ const BLOG_ARTICLES = [
   {
     "id": 45,
     "title": "社团之争",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -214,6 +235,7 @@ const BLOG_ARTICLES = [
   {
     "id": 44,
     "title": "三格情书-我喜欢你，因为你的样子",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "现代诗",
     "lang": "zh",
@@ -224,6 +246,7 @@ const BLOG_ARTICLES = [
   {
     "id": 43,
     "title": "如梦令·寻就",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "古诗词",
     "lang": "zh",
@@ -234,6 +257,7 @@ const BLOG_ARTICLES = [
   {
     "id": 42,
     "title": "沁园春",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "古诗词",
     "lang": "zh",
@@ -244,6 +268,7 @@ const BLOG_ARTICLES = [
   {
     "id": 41,
     "title": "浅谈自己的责任",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "随笔",
     "lang": "zh",
@@ -254,6 +279,7 @@ const BLOG_ARTICLES = [
   {
     "id": 40,
     "title": "逆行路上，你我相伴",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -264,6 +290,7 @@ const BLOG_ARTICLES = [
   {
     "id": 39,
     "title": "闹剧（其二）",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -274,6 +301,7 @@ const BLOG_ARTICLES = [
   {
     "id": 38,
     "title": "闹剧",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -284,6 +312,7 @@ const BLOG_ARTICLES = [
   {
     "id": 37,
     "title": "那双美丽的眼睛",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -294,6 +323,7 @@ const BLOG_ARTICLES = [
   {
     "id": 36,
     "title": "老胡传",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "纪念",
     "lang": "zh",
@@ -304,6 +334,7 @@ const BLOG_ARTICLES = [
   {
     "id": 35,
     "title": "九上期中作文 成功的经历，也很重要",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -314,6 +345,7 @@ const BLOG_ARTICLES = [
   {
     "id": 34,
     "title": "唤我阿离",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -324,6 +356,7 @@ const BLOG_ARTICLES = [
   {
     "id": 33,
     "title": "故去的老院",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "散文",
     "lang": "zh",
@@ -334,6 +367,7 @@ const BLOG_ARTICLES = [
   {
     "id": 32,
     "title": "给自己的最好礼物",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "散文",
     "lang": "zh",
@@ -344,6 +378,7 @@ const BLOG_ARTICLES = [
   {
     "id": 31,
     "title": "个人篇",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -354,6 +389,7 @@ const BLOG_ARTICLES = [
   {
     "id": 30,
     "title": "芙蕖",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "随笔",
     "lang": "zh",
@@ -364,6 +400,7 @@ const BLOG_ARTICLES = [
   {
     "id": 29,
     "title": "封宅记",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -374,6 +411,7 @@ const BLOG_ARTICLES = [
   {
     "id": 28,
     "title": "读北岛《过节》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "学术性论文",
     "lang": "zh",
@@ -384,6 +422,7 @@ const BLOG_ARTICLES = [
   {
     "id": 27,
     "title": "作文-钢铁是怎样炼成的",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "作文",
     "lang": "zh",
@@ -394,6 +433,7 @@ const BLOG_ARTICLES = [
   {
     "id": 26,
     "title": "爱夜说 2020年4月16日语文作业",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "随笔",
     "lang": "zh",
@@ -404,6 +444,7 @@ const BLOG_ARTICLES = [
   {
     "id": 25,
     "title": "2020年6月21日",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "随笔",
     "lang": "zh",
@@ -414,6 +455,7 @@ const BLOG_ARTICLES = [
   {
     "id": 24,
     "title": "《一棵通往天堂的樟树》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -424,6 +466,7 @@ const BLOG_ARTICLES = [
   {
     "id": 22,
     "title": "《行走》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "散文",
     "lang": "zh",
@@ -434,6 +477,7 @@ const BLOG_ARTICLES = [
   {
     "id": 21,
     "title": "《三色堇》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -444,6 +488,7 @@ const BLOG_ARTICLES = [
   {
     "id": 20,
     "title": "《三角梅》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "散文",
     "lang": "zh",
@@ -454,6 +499,7 @@ const BLOG_ARTICLES = [
   {
     "id": 19,
     "title": "《礼物》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -464,6 +510,7 @@ const BLOG_ARTICLES = [
   {
     "id": 18,
     "title": "《仇》",
+    "sourceFormat": "docx",
     "year": "2021",
     "category": "小说",
     "lang": "zh",
@@ -474,6 +521,7 @@ const BLOG_ARTICLES = [
   {
     "id": 16,
     "title": "作文4-走自食其力路    谱自强不息歌",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "作文",
     "lang": "zh",
@@ -484,6 +532,7 @@ const BLOG_ARTICLES = [
   {
     "id": 15,
     "title": "读书笔记2 长安十二时辰",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "作文",
     "lang": "zh",
@@ -494,6 +543,7 @@ const BLOG_ARTICLES = [
   {
     "id": 14,
     "title": "读书笔记1 局外人",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "作文",
     "lang": "zh",
@@ -504,6 +554,7 @@ const BLOG_ARTICLES = [
   {
     "id": 13,
     "title": "必修上册-古诗单元-生命之歌",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "作文",
     "lang": "zh",
@@ -514,6 +565,7 @@ const BLOG_ARTICLES = [
   {
     "id": 12,
     "title": "2060——一个会呼吸的年代",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "小说",
     "lang": "zh",
@@ -524,6 +576,7 @@ const BLOG_ARTICLES = [
   {
     "id": 11,
     "title": "《中秋词》",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "古诗词",
     "lang": "zh",
@@ -534,6 +587,7 @@ const BLOG_ARTICLES = [
   {
     "id": 10,
     "title": "《长夜行》",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "古诗词",
     "lang": "zh",
@@ -544,6 +598,7 @@ const BLOG_ARTICLES = [
   {
     "id": 9,
     "title": "《无题》",
+    "sourceFormat": "docx",
     "year": "2022",
     "category": "古诗词",
     "lang": "zh",
@@ -554,6 +609,7 @@ const BLOG_ARTICLES = [
   {
     "id": 7,
     "title": "M星上的最后一夜",
+    "sourceFormat": "docx",
     "year": "2023",
     "category": "小说",
     "lang": "zh",
@@ -564,6 +620,7 @@ const BLOG_ARTICLES = [
   {
     "id": 6,
     "title": "《花间辞》",
+    "sourceFormat": "docx",
     "year": "2023",
     "category": "古诗词",
     "lang": "zh",
@@ -574,6 +631,7 @@ const BLOG_ARTICLES = [
   {
     "id": 5,
     "title": "《风桥夜题》",
+    "sourceFormat": "docx",
     "year": "2023",
     "category": "古诗词",
     "lang": "zh",
@@ -584,6 +642,7 @@ const BLOG_ARTICLES = [
   {
     "id": 4,
     "title": "《钗头凤·懒卷帘》",
+    "sourceFormat": "docx",
     "year": "2023",
     "category": "古诗词",
     "lang": "zh",
@@ -594,6 +653,7 @@ const BLOG_ARTICLES = [
   {
     "id": 3,
     "title": "语文学业考忽觉毕业将至有感而乱作",
+    "sourceFormat": "docx",
     "year": "2024",
     "category": "古诗词",
     "lang": "zh",
@@ -604,6 +664,7 @@ const BLOG_ARTICLES = [
   {
     "id": 2,
     "title": "青玉案·春雷乍动小池寒",
+    "sourceFormat": "docx",
     "year": "2024",
     "category": "古诗词",
     "lang": "zh",
@@ -614,6 +675,7 @@ const BLOG_ARTICLES = [
   {
     "id": 1,
     "title": "故然慢",
+    "sourceFormat": "docx",
     "year": "2024",
     "category": "古诗词",
     "lang": "zh",
@@ -624,6 +686,7 @@ const BLOG_ARTICLES = [
   {
     "id": 0,
     "title": "When...",
+    "sourceFormat": "docx",
     "year": "2025",
     "category": "现代诗",
     "lang": "en",

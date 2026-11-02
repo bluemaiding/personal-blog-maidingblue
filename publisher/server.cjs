@@ -46,7 +46,7 @@ async function startServer({ root = path.resolve(__dirname, '..'), port = 3210, 
         const data = await body(req);
         if (pathname === '/api/preview') {
           const draft = await convertUpload(root, data.upload, data.options); drafts.set(draft.id, draft);
-          return json(res, 200, { id: draft.id, title: draft.title, fonts: draft.fonts, titleStyle: draft.titleStyle, preview: '/preview/' + draft.id });
+          return json(res, 200, { id: draft.id, title: draft.title, sourceFormat: draft.sourceFormat, fonts: draft.fonts, titleStyle: draft.titleStyle, preview: '/preview/' + draft.id });
         }
         if (pathname === '/api/save') {
           const draft = drafts.get(data.id); if (!draft) throw new Error('预览已失效，请重新预览。');

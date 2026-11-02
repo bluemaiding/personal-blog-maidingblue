@@ -90,7 +90,8 @@ async function convertUpload(root, upload, options) {
   html = html.replace(/^(\s*)<(h1|p)\b[^>]*>([\s\S]*?)<\/\2>/i, (all, space, tag, text) => plain(text) === (extension === '.docx' ? result.title : heading && plain(heading[1]) || title) ? space : all);
   const id = crypto.randomUUID();
   const rewritten = rewriteAssets(html, result.markdown, [...result.assets, ...(upload.attachments || [])], id);
-  return { id, title, titleStyle: extension === '.docx' ? result.titleStyle : '', titleRuns: title === result.title ? result.titleRuns : [], fonts: result.fonts, body: rewritten.html, wikiBody: rewritten.markdown,
+  const sourceFormat = extension === '.docx' ? 'docx' : extension === '.txt' ? 'text' : 'markdown';
+  return { id, title, sourceFormat, titleStyle: extension === '.docx' ? result.titleStyle : '', titleRuns: title === result.title ? result.titleRuns : [], fonts: result.fonts, body: rewritten.html, wikiBody: rewritten.markdown,
     assets: rewritten.assets, options: { ...options, title }, sourceName: upload.name, sourceHash: crypto.createHash('sha256').update(upload.data).digest('hex'), created: new Date().toISOString() };
 }
 function reading(body) {
@@ -109,6 +110,9 @@ function articleHtml(draft, template) {
     .replace(/<div class="article-meta">[\s\S]*?<\/div>/, '<div class="article-meta">' + values.map(v => `<span>${esc(v)}</span>`).join('<span>·</span>') + '</div>')
     .replace(/<article class="article-content"[^>]*>[\s\S]*?<\/article>/, () => `<article class="article-content">\n${draft.body}\n</article>`);
   if (!html.includes('article-math.js')) html = html.replace('</body>', '    <script src="../js/article-math.js"></script>\n</body>');
+  // Templates carry provenance too; always replace it with this upload's format.
+  html = html.replace(/\s*<meta name="source-format" content="[^"]*">/g, '');
+  html = html.replace('</head>', `    <meta name="source-format" content="${esc(draft.sourceFormat || 'unknown')}">\n</head>`);
   return html.replace(/<html lang="[^"]*"/, `<html lang="${o.lang === 'en' ? 'en' : 'zh-CN'}"`);
 }
 module.exports = { ARTICLE_CATEGORIES, WIKI_CATEGORIES, esc, plain, parseFrontmatter, run, discoverTools, convertUpload, articleHtml, validateOptions };

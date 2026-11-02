@@ -4,7 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
 const { execFileSync } = require('node:child_process');
-const { convertUpload, discoverTools } = require('../publisher/content.cjs');
+const { convertUpload, discoverTools, articleHtml } = require('../publisher/content.cjs');
 const { saveDraft, pushSaved, readRecord } = require('../publisher/repository.cjs');
 const source = path.resolve(__dirname, '..');
 const git = (root, ...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', windowsHide: true });
@@ -36,6 +36,7 @@ $$\sum_{i=1}^n i$$
 \`PLACEHOLDER\`
 `.replace('\\`PLACEHOLDER\\`', () => '`$literal_code$`')), options);
   assert.equal(draft.title, '我的公式');
+  assert.equal(draft.sourceFormat, 'markdown');
   assert.match(draft.body, /x_i/); assert.match(draft.body, /a_b/); assert.match(draft.body, /E=mc/);
   assert.match(draft.body, /<code>\$literal_code\$<\/code>/);
   assert.doesNotMatch(draft.body, /<h1[^>]*>我的公式/);
@@ -93,10 +94,34 @@ test('DOCX preserves inherited, theme, paragraph and individual run fonts (artic
   const doc = { name: 'fonts.docx', data: (await fs.readFile(file)).toString('base64') };
   const article = await convertUpload(source, doc, options);
   assert.equal(article.title, '原字体标题');
+  assert.equal(article.sourceFormat, 'docx');
   assert.match(article.titleStyle, /楷体/);
   assert.match(article.body, /宋体/); assert.match(article.body, /仿宋/); assert.match(article.body, /Courier New/);
   assert.match(article.body, /Times New Roman/); assert.match(article.body, /font-family:/);
   assert.doesNotMatch(article.body, /BLOGFONT/);
   const wiki = await convertUpload(source, doc, { ...options, target: 'wiki', category: 'skills' });
   assert.match(wiki.wikiBody, /font-family:/); assert.match(wiki.wikiBody, /仿宋/);
+});
+test('source format is saved explicitly and does not inherit the previous article format', async () => {
+  const template = await fs.readFile(path.join(source, 'posts/article-67.html'), 'utf8');
+  const draft = await convertUpload(source, upload('literal.txt', '# 纯文本\n\n**这不是加粗**'), options);
+  assert.equal(draft.sourceFormat, 'text');
+  const html = articleHtml(draft, template);
+  assert.match(html, /<meta name="source-format" content="text">/);
+  assert.equal((html.match(/name="source-format"/g) || []).length, 1);
+  assert.match(draft.body, /\*\*这不是加粗\*\*/);
+});
+test('Markdown percent escapes render normally while code and math remain literal input', async () => {
+  const draft = await convertUpload(source, upload('percent.md', '# 百分号\n\n后20\\%和后10\\%。\n\n`20\\%` 和 $x_i$。'), options);
+  assert.match(draft.body, /后20%和后10%/);
+  assert.match(draft.body, /<code>20\\%<\/code>/);
+  assert.match(draft.body, /class="math inline"/);
+});
+test('known legacy Markdown posts have explicit provenance and no leaked percent escapes', async () => {
+  const map = JSON.parse(await fs.readFile(path.join(source, '_article-sources.json'), 'utf8'));
+  for (const id of [65, 67]) assert.equal(map.articles[id], 'markdown');
+  for (const [id, format] of Object.entries(map.articles)) if (!['65', '67'].includes(id)) assert.equal(format, 'docx');
+  const html = await fs.readFile(path.join(source, 'posts/article-65.html'), 'utf8');
+  assert.doesNotMatch(html, /(?:20|10)\\%/);
+  assert.match(html, /20%/); assert.match(html, /10%/);
 });

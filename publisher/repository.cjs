@@ -64,7 +64,7 @@ async function saveDraft(root, draft) {
     const hashes = {};
     for (const file of files) hashes[file] = hash(await fs.readFile(path.join(root, file)));
     const branch = (await git(root, 'branch', '--show-current')).trim();
-    const record = { id: draft.id, title: draft.title, target: draft.options.target, created: new Date().toISOString(), files, hashes, url, branch, commit: null, pushed: false };
+    const record = { id: draft.id, title: draft.title, sourceFormat: draft.sourceFormat, target: draft.options.target, created: new Date().toISOString(), files, hashes, url, branch, commit: null, pushed: false };
     await writeRecord(root, record); return record;
   } catch (error) {
     // Roll back only files created by this operation; existing user work is untouched.

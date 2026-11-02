@@ -57,6 +57,7 @@ _redirects          — (可选) Cloudflare SPA 回退 /* -> /index.html 200
 - All external links use `target="_blank" rel="noopener noreferrer"`
 
 ## How to Edit
+- **Article provenance**: 用户于 2026-11-02 确认既有 article-65（大一总结）及 article-67（加减法思考）来自 Markdown，其余既有编号文章来自 DOCX，清单在 `_article-sources.json`。新导入按扩展名决定解析器，HTML 的 `source-format` 元数据优先于历史清单，`_gen-data.js` 输出 `sourceFormat`。不通过题材、页面外观推测来源，不把来源标记当作恢复了旧 Word 字体。
 - **GUI publishing**: 双击根目录 `打开博客发布器.cmd`，支持 MD/TXT/DOCX → 文章或 Wiki、分类、预览、保存与 GitHub 推送。DOCX 字体通过 OOXML 继承解析保留；新文章加载 `js/article-math.js` 渲染 LaTeX。后端位于 `publisher/`，仅本机访问，状态在被忽略的 `.publisher-state/`。使用说明见 `docs/PUBLISHER.md`。不要把仅保存改成自动提交，不要混入其他暂存修改。
 - **Personal info**: edit name/bio/skills in index.html
 - **Add a post**: 在 `posts/` 新建 `article-X.html`（可复制 hello-world.html），填好 `<div class="article-meta">` 的 年份/类别/文体/语言；然后 `node _reading.js apply`（注入字数）+ `node _gen-data.js`（刷新列表数据）

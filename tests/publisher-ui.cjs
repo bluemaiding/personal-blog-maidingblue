@@ -36,6 +36,7 @@ const git = (root, ...args) => execFileSync('git', ['-C', root, ...args], { enco
     await page.getByRole('button', { name: '查看预览', exact: true }).click();
     await page.waitForFunction(() => document.getElementById('status').textContent.includes('预览已生成'));
     assert.equal(await page.locator('#title').inputValue(), 'LaTeX 测试');
+    assert.match(await page.locator('#fileHint').innerText(), /Markdown/);
     const frame = page.frameLocator('#previewFrame');
     await frame.locator('.katex').first().waitFor({ timeout: 60000 });
     assert.equal(await frame.locator('.katex').count(), 4);
@@ -55,6 +56,7 @@ const git = (root, ...args) => execFileSync('git', ['-C', root, ...args], { enco
     await page.locator('#file').setInputFiles(docx);
     await page.waitForFunction(() => document.getElementById('status').textContent.includes('预览已生成'));
     assert.equal(await page.locator('#title').inputValue(), '原字体标题');
+    assert.match(await page.locator('#fileHint').innerText(), /Word/);
     await frame.locator('.article-title[style]').waitFor();
     const fonts = await frame.locator('.article-content span[style]').evaluateAll(spans => spans.map(s => s.style.fontFamily).join(' '));
     assert.match(fonts, /宋体/); assert.match(fonts, /仿宋/); assert.match(fonts, /Courier New/);

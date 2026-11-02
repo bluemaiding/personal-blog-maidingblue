@@ -38,6 +38,8 @@ async function preview() {
   const result = await api('preview', { upload, options: options() });
   if (version !== previewVersion) throw new Error('文件或设置已改变，请重新预览。');
   draft = result; dirty = false; $('title').value = result.title;
+  const formatLabel = { markdown: 'Markdown · 解析标题、列表与 LaTeX', docx: 'Word · 保留原字体', text: '纯文本 · 保留原样' }[result.sourceFormat] || '来源未知';
+  $('fileHint').textContent = formatLabel + ' · ' + (selectedFile.size / 1024).toFixed(1) + ' KB';
   $('emptyPreview').hidden = true; $('previewFrame').hidden = false; $('previewFrame').src = result.preview;
   $('previewState').textContent = '当前文件的转换结果';
   $('formatNote').textContent = result.fonts.length ? '已保留 Word 字体：' + result.fonts.join('、') + '。阅读设备需安装相应字体。' : 'Markdown 公式会显示在预览中；原文件保持不变。';
