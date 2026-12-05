@@ -1,0 +1,21 @@
+{
+  "name": "personal-blog-maidingblue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "maiding_blue's static blog with a portable visit counter and moderated guestbook.",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "deploy:all": "wrangler deploy && wrangler deploy --name blog",
+    "db:migrate:local": "wrangler d1 migrations apply bluemaiding-blog --local",
+    "db:migrate:remote": "wrangler d1 migrations apply bluemaiding-blog --remote",
+    "test": "node --test tests/guestbook-validation.cjs tests/guestbook-security.cjs",
+    "test:api": "node tests/guestbook-api.cjs",
+    "test:ui": "node tests/guestbook-ui.cjs",
+    "test:production": "node tests/production-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "wrangler": "4.171.0"
+  }
+}

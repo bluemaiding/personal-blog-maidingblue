@@ -82,3 +82,45 @@ _redirects          — (可选) Cloudflare SPA 回退 /* -> /index.html 200
 cd blog
 npx serve . -l 3000
 ```
+
+Static preview is enough for reading pages. The public guestbook and visit counter require the Wrangler preview below.
+
+## Guestbook and Public Statistics
+- `worker/` contains the same-origin Worker API and the HTML visit-counting middleware. `D1Repository` isolates SQL from routing, validation and security code.
+- `migrations/0001_guestbook.sql` uses a SQLite-compatible schema for the total counter, moderated messages and hashed submission-rate fingerprints.
+- The counter increments once per browser in a 30-minute cookie window. It is a public visit count, not a unique-person identifier or a replacement for private analytics.
+- New messages are always `pending`. Only `approved` messages appear publicly. Admin actions use a bearer token, and the admin page stores it only in `sessionStorage`.
+- Production submission requires Turnstile. Rate-limit fingerprints use `IP_HASH_SALT`; raw IP addresses are never written to D1. Message HTML is rendered with `textContent`, not `innerHTML`.
+- `/admin.html` is deliberately absent from public navigation but is not a secret URL; every admin API still requires `ADMIN_TOKEN`.
+- The admin page exports all messages and counters as versioned JSON. For a future self-hosted server, keep the API routes and SQL schema, replace the D1 repository with a Node/SQLite or PostgreSQL adapter, and import that JSON.
+
+### Full Local Preview and Tests
+```bash
+npm install
+cp .dev.vars.example .dev.vars  # Fill local-only values; .dev.vars is ignored.
+npm run db:migrate:local
+npm run dev                     # http://127.0.0.1:8787
+
+npm test                        # Validation and security tests
+npm run db:migrate:local
+npm run test:api               # Requires npm run dev on port 3000
+npm run test:ui                # Also requires Chrome; optional BLOG_SCREENSHOT_DIR
+```
+
+For the standard test commands, start the preview with `npm run dev -- --port 3000`.
+`TEST_ADMIN_TOKEN` selects the local admin token for tests; `BLOG_URL` selects another local preview.
+
+### Cloudflare Production
+Current production uses D1 database `bluemaiding-blog`, the real binding in `wrangler.jsonc`, and two Workers that serve the same assets and database: `website-latest` and `blog`. The Turnstile widget allows both public Workers hostnames.
+
+After changing the schema, run `npm run db:migrate:remote`. To rotate the admin password and production secrets on both Workers, run `scripts/configure-production-secrets.ps1` in a local PowerShell window. The password is hidden, the random salt is generated locally, the Turnstile secret is read directly by that local script, and no secret is written to the repository.
+
+Deploy both Workers and run the read-only production checks:
+```bash
+npm run deploy:all
+npm run test:production
+```
+
+Do not run `wrangler d1 create bluemaiding-blog` again for the existing site. If building a separate new environment, create its own D1 database, replace `database_id`, apply migrations, create a Turnstile widget for that environment's hostnames, and configure fresh secrets.
+
+The smoke suite creates no messages and needs no admin password. It checks health, public stats and messages, Turnstile configuration, unauthorized admin rejection, private-asset exclusions and visit cookies. Real visitor submission still requires a human to pass Turnstile; automated tests must not bypass it.

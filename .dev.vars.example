@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local development. Never commit real secrets.
+ENVIRONMENT=development
+ADMIN_TOKEN=replace-with-a-local-admin-password
+TURNSTILE_SECRET_KEY=replace-with-your-local-turnstile-secret
+IP_HASH_SALT=replace-with-a-long-random-local-salt

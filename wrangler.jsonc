@@ -1,12 +1,27 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "website-latest",
+  "main": "worker/index.js",
   "compatibility_date": "2026-07-11",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bluemaiding-blog",
+      "database_id": "93cf2950-5570-42b1-bb56-6f528c65caef",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGgoBQPteqCn3skL"
   },
   "compatibility_flags": [
     "nodejs_compat"

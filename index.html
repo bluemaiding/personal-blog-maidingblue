@@ -335,6 +335,7 @@ nav.scrolled{background:rgba(11,20,38,.85);box-shadow:0 2px 30px rgba(0,0,0,.5)}
 }
 </style>
 <link rel="stylesheet" href="css/garden.css">
+<link rel="stylesheet" href="css/guestbook.css">
 </head>
 <body>
 
@@ -536,13 +537,49 @@ nav.scrolled{background:rgba(11,20,38,.85);box-shadow:0 2px 30px rgba(0,0,0,.5)}
           <div><div class="contact-label">X / Twitter</div><div class="contact-value">@bluemaiding</div></div>
         </a>
       </div>
-      <form class="contact-form stagger" id="contactForm" onsubmit="handleSubmit(event)">
-        <div class="form-group"><input type="text" placeholder="您的姓名" aria-label="您的姓名" autocomplete="name" required></div>
-        <div class="form-group"><input type="email" placeholder="您的邮箱" aria-label="您的邮箱" autocomplete="email" required></div>
-        <div class="form-group"><textarea placeholder="想说的话…" aria-label="想说的话" required></textarea></div>
-        <button type="submit" class="form-submit"><i class="fas fa-paper-plane" style="margin-right:.4rem"></i>发送消息</button>
+      <form class="contact-form guestbook-form stagger" id="guestbookForm">
+        <div class="guestbook-form-heading">
+          <span class="guestbook-kicker">PUBLIC GUESTBOOK</span>
+          <h3>留一句话吧</h3>
+          <p class="guestbook-note">不用注册，昵称可以留空。留言审核通过后，会出现在下方的公开留言墙。</p>
+        </div>
+        <div class="form-group">
+          <label for="guestbookNickname">昵称 <span>选填，最多 30 字</span></label>
+          <input id="guestbookNickname" name="nickname" type="text" maxlength="30" autocomplete="nickname" placeholder="怎么称呼你？">
+        </div>
+        <div class="form-group">
+          <div class="guestbook-label-row">
+            <label for="guestbookContent">留言</label>
+            <span class="guestbook-character-count" id="guestbookCharacterCount">0 / 500</span>
+          </div>
+          <textarea id="guestbookContent" name="content" maxlength="500" placeholder="想说的话…" required></textarea>
+        </div>
+        <div class="guestbook-turnstile" id="guestbookTurnstile"></div>
+        <div class="guestbook-form-footer">
+          <p class="guestbook-privacy">留言会公开显示，请勿填写联系方式、密码等隐私信息。</p>
+          <button type="submit" class="form-submit" id="guestbookSubmit">
+            <i class="fas fa-paper-plane" style="margin-right:.4rem"></i><span id="guestbookSubmitLabel">提交留言</span>
+          </button>
+        </div>
+        <p class="guestbook-status" id="guestbookFormStatus" role="status" hidden></p>
       </form>
     </div>
+    <section class="guestbook-wall" aria-labelledby="guestbookWallTitle">
+      <div class="guestbook-wall-header">
+        <div>
+          <h3 class="guestbook-wall-title" id="guestbookWallTitle">大家的话</h3>
+          <p class="guestbook-note">每一条留言，都是这个小小空间的一部分。</p>
+        </div>
+        <div class="guestbook-stats" aria-label="博客公开统计">
+          <span class="guestbook-stat">累计访问 <strong data-total-visits>—</strong></span>
+          <span class="guestbook-stat">公开留言 <strong data-approved-messages>—</strong></span>
+          <button type="button" class="guestbook-refresh" id="guestbookRefresh">刷新</button>
+        </div>
+      </div>
+      <div class="guestbook-list" id="guestbookList"></div>
+      <p class="guestbook-empty" id="guestbookEmpty" role="status">进入留言页后读取公开留言。</p>
+      <button type="button" class="guestbook-load-more" id="guestbookLoadMore" hidden>查看更多留言</button>
+    </section>
     <div class="contact-sign">从南京大学仙林校区向您问好 🌊</div>
   </div>
 </div>
@@ -1010,13 +1047,6 @@ function langColor(lang) {
 }
 loadGitHubProjects();
 
-// ===== CONTACT FORM =====
-function handleSubmit(e) {
-  e.preventDefault();
-  alert('感谢您的留言！我会尽快回复 ✉️');
-  e.target.reset();
-}
-
 // ===== COPY =====
 document.querySelectorAll('.contact-copy').forEach(btn => {
   btn.addEventListener('click', e => {
@@ -1098,5 +1128,6 @@ setTimeout(() => {
   if (loader) loader.classList.add("done");
 }, 600);
 </script>
+<script src="js/guestbook.js"></script>
 </body>
 </html>

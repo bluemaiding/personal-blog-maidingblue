@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="Bluemaiding 博客留言管理">
+    <title>留言管理 - Bluemaiding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/guestbook.css">
+    <script src="js/admin.js" defer></script>
+</head>
+<body class="admin-page">
+    <nav class="nav" aria-label="管理页导航">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">bluemaiding</a>
+            <div class="nav-links">
+                <a href="index.html#contact" class="nav-link">返回留言板</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-main">
+        <section class="admin-login" id="adminLogin" aria-labelledby="adminLoginTitle">
+            <span class="guestbook-kicker">PRIVATE MODERATION</span>
+            <h1 id="adminLoginTitle">留言管理</h1>
+            <p>输入管理密码后，可以公开、撤下或删除留言，并导出完整数据。密码只保留在当前标签页。</p>
+            <form id="adminLoginForm">
+                <div>
+                    <label for="adminToken">管理密码</label>
+                    <input id="adminToken" type="password" autocomplete="current-password" spellcheck="false" required>
+                </div>
+                <button type="submit" class="admin-button" id="adminLoginButton">进入管理</button>
+                <p class="guestbook-status" id="adminLoginStatus" role="status" hidden></p>
+            </form>
+        </section>
+
+        <section id="adminApp" aria-labelledby="adminTitle" hidden>
+            <div class="admin-heading">
+                <div>
+                    <span class="guestbook-kicker">GUESTBOOK MODERATION</span>
+                    <h1 id="adminTitle">留言管理</h1>
+                    <p>公开留言会立即出现在博客；撤下后仅保留在数据库中，删除则无法恢复。</p>
+                </div>
+            </div>
+            <div class="admin-toolbar" aria-label="留言管理工具">
+                <label for="adminFilter">显示
+                    <select id="adminFilter">
+                        <option value="pending">待审核</option>
+                        <option value="approved">已公开</option>
+                        <option value="rejected">已撤下</option>
+                        <option value="">全部留言</option>
+                    </select>
+                </label>
+                <button type="button" class="admin-button secondary" id="adminRefresh">刷新</button>
+                <button type="button" class="admin-button secondary" id="adminExport">导出数据</button>
+                <button type="button" class="admin-button secondary admin-logout" id="adminLogout">退出管理</button>
+            </div>
+            <p class="guestbook-status admin-status" id="adminStatus" role="status" hidden></p>
+            <div class="admin-list" id="adminList"></div>
+            <p class="admin-empty" id="adminEmpty">正在读取留言…</p>
+            <button type="button" class="guestbook-load-more" id="adminLoadMore" hidden>加载更多</button>
+        </section>
+    </main>
+</body>
+</html>
