@@ -73,10 +73,16 @@ nav, .nav {
 nav.scrolled, .nav.scrolled { background: var(--nav-bg-scrolled); box-shadow: 0 5px 24px #234f7810; }
 .nav-inner { height: 68px; max-width: none; padding: 0 24px; gap: 20px; }
 .nav-logo {
-  color: var(--ink); font: italic 700 1.4rem 'Times New Roman', serif; letter-spacing: -.045em;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--ink); font: 700 1.08rem 'Inter', system-ui, sans-serif; letter-spacing: -.035em;
+  line-height: 1; white-space: nowrap;
 }
-.nav-logo::before { content: '✳'; display: inline-block; color: var(--blue); font-style: normal; margin-right: 9px; }
+.nav-logo::before {
+  content: ''; width: 40px; height: 40px; flex: 0 0 40px;
+  background: url('../assets/avatar-nav.jpg') center / cover no-repeat;
+  border: 2px solid var(--paper); border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line), 0 3px 10px #234f781c;
+}
 .nav-links { gap: 4px; }
 .nav-links a, .nav-link { color: var(--ink); font-size: .88rem; padding: .5rem .95rem; }
 .nav-links a:hover, .nav-link:hover { color: var(--ink); background: var(--apricot); }
@@ -262,7 +268,8 @@ nav.scrolled, .nav.scrolled { background: var(--nav-bg-scrolled); box-shadow: 0 
   html { scroll-padding-top: 140px; }
   nav, .nav { top: 10px; left: 12px; right: 12px; border-radius: 16px; }
   .nav-inner, body.article-page .nav-inner { height: auto; min-height: 94px; padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
-  .nav-logo { flex: 1; font-size: 1.25rem; }
+  .nav-logo { flex: 1; gap: 9px; font-size: 1.05rem; }
+  .nav-logo::before { width: 36px; height: 36px; flex-basis: 36px; }
   .nav-links, body.article-page .nav-links {
     display: flex; position: static; order: 3; width: 100%; flex-direction: row;
     transform: none; padding: 0; gap: 2px; background: none; backdrop-filter: none;
