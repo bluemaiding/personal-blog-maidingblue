@@ -18,6 +18,8 @@ css/style.css       — about / projects / 文章详情页 的样式
 css/garden.css      — 全站共享视觉层（浅绿/浅橙底色、蓝色文字、纸页卡片、常驻导航）；
                        index/memory 直接加载，style.css 通过 @import 加载；旧样式包在 legacy 层
 js/main.js          — 主题切换、项目渲染、导航/滚动/移动菜单（供 about/projects/文章详情页）
+js/site-footer.js   — 全站共享的问候语与累计访问底栏；index/memory/admin 直接加载，
+                      其他独立页面由 main.js 动态加载，统计数据来自 /api/stats
 js/articles-data.js — 文章列表数据（由 _gen-data.js 从 posts/*.html 自动生成，唯一数据源）
 js/wiki-data.js     — Wiki 目录数据（由 _gen-wiki.js 从 wiki/**/*.md 自动生成）
 _gen-data.js        — 从文章页提取元数据 → js/articles-data.js
@@ -105,6 +107,7 @@ npm test                        # Validation and security tests
 npm run db:migrate:local
 npm run test:api               # Requires npm run dev on port 3000
 npm run test:ui                # Also requires Chrome; optional BLOG_SCREENSHOT_DIR
+npm run test:footer            # Shared footer on every page type, including mobile and memory gallery
 ```
 
 For the standard test commands, start the preview with `npm run dev -- --port 3000`.

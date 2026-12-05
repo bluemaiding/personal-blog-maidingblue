@@ -15,7 +15,6 @@
   const empty = document.getElementById('guestbookEmpty');
   const loadMoreButton = document.getElementById('guestbookLoadMore');
   const refreshButton = document.getElementById('guestbookRefresh');
-  const numberFormat = new Intl.NumberFormat('zh-CN');
 
   let offset = 0;
   let loading = false;
@@ -51,17 +50,9 @@
     characterCount.textContent = `${[...contentInput.value].length} / 500`;
   }
 
-  function updateStats(stats) {
-    document.querySelectorAll('[data-total-visits]').forEach(element => {
-      element.textContent = numberFormat.format(stats.totalVisits || 0);
-    });
-    document.querySelectorAll('[data-approved-messages]').forEach(element => {
-      element.textContent = numberFormat.format(stats.approvedMessages || 0);
-    });
-  }
-
   async function loadStats() {
-    updateStats(await api('/api/stats'));
+    const { loadSiteStats } = await import('/js/site-footer.js');
+    await loadSiteStats({ refresh: true });
   }
 
   function messageElement(message) {

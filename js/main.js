@@ -345,3 +345,6 @@ renderProjects();
 handleScroll();
 
 console.log('%c🌸 Bluemaiding ready', 'color:#2563eb;font-weight:bold');
+
+// Shared footer and public visit statistics for about, projects and all reading pages.
+import('/js/site-footer.js').catch(() => {});

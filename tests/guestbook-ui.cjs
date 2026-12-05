@@ -32,6 +32,7 @@ async function cleanup() {
     await page.waitForFunction(() => document.querySelector('[data-total-visits]').textContent !== '—');
     assert(await page.locator('#guestbookForm').isVisible());
     assert(await page.locator('#guestbookWallTitle').isVisible());
+    assert.equal(await page.locator('#guestbookFormStatus[data-tone="error"]').count(), 0);
     assert.equal(await page.locator('#guestbookContent').evaluate(element => element.validity.valid), false);
     console.log('PASS public form, statistics and required content');
 
