@@ -29,6 +29,7 @@ const routes = [
       assert.match(await footer.innerText(), /南京大学仙林校区/);
       assert.match(await footer.innerText(), /累计访问/);
       assert.equal(await footer.locator('[data-total-visits]').count(), 1);
+      assert.equal(await footer.locator('.site-footer-admin').getAttribute('href'), '/admin.html');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       console.log(`PASS shared footer ${route}`);
     }

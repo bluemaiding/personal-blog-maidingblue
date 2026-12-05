@@ -43,6 +43,8 @@ function mountFooter() {
       <span>从南京大学仙林校区向您问好 🌊</span>
       <span class="site-footer-separator" aria-hidden="true">·</span>
       <a class="site-footer-visits" href="/#contact">累计访问 <strong data-total-visits>—</strong></a>
+      <span class="site-footer-separator" aria-hidden="true">·</span>
+      <a class="site-footer-admin" href="/admin.html" aria-label="进入留言管理页">管理</a>
     </div>`;
   document.body.append(footer);
 }
