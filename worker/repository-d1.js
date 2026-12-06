@@ -16,15 +16,18 @@ function adminMessage(row) {
 }
 
 function note(row) {
-  return {
+  const value = {
     id: row.id,
     content: row.content,
     mood: row.mood,
     notedOn: row.notedOn,
     notedTime: row.notedTime || null,
+    likeCount: Number(row.likeCount || 0),
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
+  if (row.liked !== undefined) value.liked = Boolean(row.liked);
+  return value;
 }
 
 export class D1Repository {
@@ -124,11 +127,13 @@ export class D1Repository {
     ).bind(olderThan).run();
   }
 
-  async listNotes({ limit, offset }) {
+  async listNotes({ limit, offset, visitorHash = '' }) {
     const rows = await this.database.prepare(
-      `SELECT id, content, mood, noted_on AS notedOn, noted_time AS notedTime, created_at AS createdAt, updated_at AS updatedAt
+      `SELECT id, content, mood, noted_on AS notedOn, noted_time AS notedTime, created_at AS createdAt, updated_at AS updatedAt,
+       (SELECT COUNT(*) FROM note_likes WHERE note_likes.note_id = notes.id) AS likeCount,
+       EXISTS (SELECT 1 FROM note_likes WHERE note_likes.note_id = notes.id AND visitor_hash = ?) AS liked
        FROM notes ORDER BY noted_on DESC, COALESCE(noted_time, '') DESC, created_at DESC, id DESC LIMIT ? OFFSET ?`,
-    ).bind(limit, offset).all();
+    ).bind(visitorHash, limit, offset).all();
     const count = await this.database.prepare('SELECT COUNT(*) AS total FROM notes').first();
     return {
       notes: rows.results.map(note),
@@ -161,9 +166,37 @@ export class D1Repository {
     return Boolean(result.meta.changes);
   }
 
+  async likeNote(id, visitorHash, now) {
+    const exists = await this.database.prepare('SELECT id FROM notes WHERE id = ?').bind(id).first();
+    if (!exists) return null;
+    await this.database.prepare(
+      'INSERT OR IGNORE INTO note_likes (note_id, visitor_hash, created_at) VALUES (?, ?, ?)',
+    ).bind(id, visitorHash, now).run();
+    return { liked: true, likeCount: await this.noteLikeCount(id) };
+  }
+
+  async unlikeNote(id, visitorHash) {
+    const exists = await this.database.prepare('SELECT id FROM notes WHERE id = ?').bind(id).first();
+    if (!exists) return null;
+    await this.database.prepare(
+      'DELETE FROM note_likes WHERE note_id = ? AND visitor_hash = ?',
+    ).bind(id, visitorHash).run();
+    return { liked: false, likeCount: await this.noteLikeCount(id) };
+  }
+
+  async noteLikeCount(id) {
+    const row = await this.database.prepare(
+      'SELECT COUNT(*) AS count FROM note_likes WHERE note_id = ?',
+    ).bind(id).first();
+    return Number(row.count);
+  }
+
   async deleteNote(id) {
-    const result = await this.database.prepare('DELETE FROM notes WHERE id = ?').bind(id).run();
-    return Boolean(result.meta.changes);
+    const results = await this.database.batch([
+      this.database.prepare('DELETE FROM note_likes WHERE note_id = ?').bind(id),
+      this.database.prepare('DELETE FROM notes WHERE id = ?').bind(id),
+    ]);
+    return Boolean(results[1].meta.changes);
   }
 
   async exportData() {
@@ -179,7 +212,8 @@ export class D1Repository {
     const notes = [];
     for (let offset = 0; ; offset += 500) {
       const batch = await this.database.prepare(
-        `SELECT id, content, mood, noted_on AS notedOn, noted_time AS notedTime, created_at AS createdAt, updated_at AS updatedAt
+        `SELECT id, content, mood, noted_on AS notedOn, noted_time AS notedTime, created_at AS createdAt, updated_at AS updatedAt,
+         (SELECT COUNT(*) FROM note_likes WHERE note_likes.note_id = notes.id) AS likeCount
          FROM notes ORDER BY noted_on ASC, created_at ASC, id ASC LIMIT 500 OFFSET ?`,
       ).bind(offset).all();
       notes.push(...batch.results.map(note));

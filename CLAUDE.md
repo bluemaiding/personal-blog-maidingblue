@@ -109,6 +109,9 @@ powershell -ExecutionPolicy Bypass -File scripts/import-notes.ps1 -InputPath "C:
 
 The admin password is hidden and never saved. Before posting, the script fetches all existing public notes and skips exact content/date/time matches. It stops rather than retrying an uncertain request; rerunning the same command resumes safely. Progress is written to `.publisher-state/netease-import-report.json`. The source JSON remains outside the repository unless the user explicitly chooses to archive it.
 
+### Sticky-Note Reactions
+Each note has a heart button with a public like count. `POST /api/notes/:id/like` and the same route with `DELETE` toggle the current browser's reaction. A random local browser ID is hashed before storage; no account, raw IP or name is stored. Reactions are idempotent, and deleting a note deletes its reactions. Exported notes include aggregate `likeCount` but never visitor hashes. This is a lightweight guest reaction, not a strict anti-bot election counter.
+
 ### Windows Sticky-Note GUI
 Double-click `写碎碎念.cmd` in the repository root. It launches `scripts/notes_gui.py` with Python 3 and Tkinter, without third-party Python packages. The GUI accepts server URL, admin password, date, time, mood and content, then calls `POST /api/admin/notes`; successful notes are public immediately and do not require a Git commit or site rebuild.
 
@@ -129,6 +132,7 @@ npm run test:ui                # Also requires Chrome; optional BLOG_SCREENSHOT_
 npm run test:notes-ui          # Publish/edit/delete notes and verify desktop/mobile walls
 npm run test:notes-order       # Date/time desc independent of creation order; row-wise visual order
 npm run test:notes-months      # Month sections merge pagination without duplicates
+npm run test:notes-likes       # Two visitors, idempotent likes, cancellation and browser persistence
 npm run test:footer            # Shared footer on every page type, including mobile and memory gallery
 ```
 

@@ -15,6 +15,7 @@
     "test:notes-ui": "node tests/notes-ui.cjs",
     "test:notes-order": "node tests/notes-order.cjs",
     "test:notes-months": "node tests/notes-months.cjs",
+    "test:notes-likes": "node tests/notes-likes.cjs",
     "test:gui": "python tests/test_notes_gui.py",
     "test:gui-api": "python tests/notes-gui-api.py",
     "test:ui": "node tests/guestbook-ui.cjs",

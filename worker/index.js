@@ -1,6 +1,6 @@
 import { D1Repository } from './repository-d1.js';
 import { HttpError, assertSameOrigin, json, readJson, requireMethod } from './http.js';
-import { hasVisitCookie, isDevelopment, requestFingerprint, requireAdmin, verifyTurnstile, visitCookie } from './security.js';
+import { hasVisitCookie, isDevelopment, reactionFingerprint, requestFingerprint, requireAdmin, verifyTurnstile, visitCookie } from './security.js';
 import { readMessageStatus, readPagination, validateMessage, validateNote } from './validation.js';
 
 async function handleApi(request, env, ctx, url) {
@@ -38,8 +38,23 @@ async function handleApi(request, env, ctx, url) {
   if (path === '/api/notes') {
     requireMethod(request, 'GET');
     const pagination = readPagination(url, { defaultLimit: 50, maxLimit: 100 });
-    return json(await repository.listNotes(pagination));
+    const token = request.headers.get('X-Visitor-Token') || '';
+    const visitorHash = token ? await reactionFingerprint(token, env.IP_HASH_SALT) : '';
+    return json(await repository.listNotes({ ...pagination, visitorHash }));
   }
+
+  const likeRoute = path.match(/^\/api\/notes\/([0-9a-fA-F-]{36})\/like$/);
+  if (likeRoute && ['POST', 'DELETE'].includes(request.method)) {
+    assertSameOrigin(request);
+    const payload = await readJson(request);
+    const visitorHash = await reactionFingerprint(payload.visitorToken, env.IP_HASH_SALT);
+    const result = request.method === 'POST'
+      ? await repository.likeNote(likeRoute[1], visitorHash, new Date().toISOString())
+      : await repository.unlikeNote(likeRoute[1], visitorHash);
+    if (!result) throw new HttpError(404, '这条碎碎念不存在或已被删除。');
+    return json(result);
+  }
+  if (likeRoute) throw new HttpError(405, '请求方法不支持。');
 
   if (path === '/api/messages' && request.method === 'POST') {
     assertSameOrigin(request);

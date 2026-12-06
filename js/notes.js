@@ -13,6 +13,62 @@
   let observer = null;
   const monthSections = new Map();
   const directoryLinks = new Map();
+  let reactionToken = '';
+
+  function getReactionToken() {
+    if (reactionToken) return reactionToken;
+    try { reactionToken = localStorage.getItem('bluemaidingReactionId') || ''; } catch { /* Use memory only. */ }
+    if (!/^[a-zA-Z0-9-]{20,80}$/.test(reactionToken)) {
+      reactionToken = crypto.randomUUID();
+      try { localStorage.setItem('bluemaidingReactionId', reactionToken); } catch { /* Use memory only. */ }
+    }
+    return reactionToken;
+  }
+
+  function updateLikeButton(button, liked, likeCount) {
+    button.setAttribute('aria-pressed', String(liked));
+    button.setAttribute('aria-label', liked ? '取消点赞' : '点赞');
+    button.title = liked ? '取消点赞' : '点赞';
+    button.querySelector('.note-like-count').textContent = String(likeCount);
+  }
+
+  async function toggleLike(button) {
+    const liked = button.getAttribute('aria-pressed') === 'true';
+    const previousCount = Number(button.querySelector('.note-like-count').textContent);
+    const nextLiked = !liked;
+    updateLikeButton(button, nextLiked, Math.max(0, previousCount + (nextLiked ? 1 : -1)));
+    button.disabled = true;
+    try {
+      const response = await fetch(`/api/notes/${button.dataset.noteId}/like`, {
+        method: nextLiked ? 'POST' : 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitorToken: getReactionToken() }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || '点赞失败');
+      updateLikeButton(button, data.liked, data.likeCount);
+    } catch {
+      updateLikeButton(button, liked, previousCount);
+      button.title = '操作失败，请重试';
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function likeElement(note) {
+    const footer = document.createElement('div');
+    footer.className = 'note-card-footer';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'note-like';
+    button.dataset.noteId = note.id;
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path></svg><span class="note-like-count">0</span>';
+    updateLikeButton(button, Boolean(note.liked), note.likeCount || 0);
+    button.addEventListener('click', () => toggleLike(button));
+    footer.append(button);
+    return footer;
+  }
+
 
   function noteElement(note) {
     const article = document.createElement('article');
@@ -37,7 +93,7 @@
     const content = document.createElement('div');
     content.className = 'note-card-content';
     content.textContent = note.content;
-    article.append(meta, content);
+    article.append(meta, content, likeElement(note));
     return article;
   }
 
@@ -94,7 +150,9 @@
       empty.textContent = '正在把便签贴到墙上…';
     }
     try {
-      const response = await fetch(`/api/notes?limit=50&offset=${offset}`);
+      const response = await fetch(`/api/notes?limit=50&offset=${offset}`, {
+        headers: { 'X-Visitor-Token': getReactionToken() },
+      });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || '便签暂时读取失败');
       data.notes.forEach(appendToMonth);

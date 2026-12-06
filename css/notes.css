@@ -9,7 +9,7 @@
 .notes-content { min-width: 0; }
 .time-directory {
   position: sticky; top: 112px; max-height: calc(100vh - 132px); overflow-y: auto;
-  padding: 12px 10px 12px 0; scrollbar-width: thin;
+  padding: 12px 10px 12px 0; scrollbar-width: thin; transform: translateX(-32px);
 }
 .time-directory h2 { margin-bottom: 12px; color: var(--ink); font-family: var(--display-font); font-size: 1.12rem; font-weight: 600; }
 .time-directory nav { display: grid; gap: 4px; }
@@ -64,6 +64,19 @@
 .note-card-date { color: var(--muted); font: 500 .74rem 'JetBrains Mono', monospace; }
 .note-card-mood { padding: 4px 9px; color: var(--ink); background: #fffdf78c; border: 1px solid var(--line); border-radius: 999px; font-size: .72rem; }
 .note-card-content { margin-top: 18px; color: var(--text-secondary); font-family: var(--display-font); font-size: 1rem; line-height: 2; overflow-wrap: anywhere; white-space: pre-wrap; }
+.note-card-footer { display: flex; justify-content: flex-end; margin-top: 16px; }
+.note-like {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  color: var(--muted); background: #fffdf780; border: 1px solid var(--line);
+  border-radius: 999px; cursor: pointer; font: 500 .75rem 'Inter', system-ui, sans-serif;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.note-like svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.note-like:hover { color: #a8495c; background: #fff1ed; border-color: #c8757566; }
+.note-like[aria-pressed="true"] { color: #a8495c; background: #fff1ed; border-color: #c8757566; }
+.note-like[aria-pressed="true"] svg { fill: currentColor; }
+.note-like:disabled { opacity: .6; cursor: wait; }
+.note-like:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .notes-empty { margin-top: 36px; padding: 54px 24px; color: var(--muted); background: var(--paper); border: 1px dashed var(--line); border-radius: 16px; text-align: center; }
 .notes-load-more { display: block; margin: 28px auto 0; padding: 11px 20px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .notes-load-more:hover { background: var(--apricot); }
@@ -98,6 +111,7 @@
 
 @media (max-width: 1024px) {
   .notes-layout { grid-template-columns: 145px minmax(0, 1fr); gap: 22px; }
+  .time-directory { transform: translateX(-20px); }
   .notes-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -107,6 +121,7 @@
   .notes-layout { grid-template-columns: 1fr; gap: 0; }
   .time-directory {
     position: static; max-height: 190px; margin-top: 24px; padding: 14px;
+    transform: none;
     background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
   }
   .time-directory h2 { margin-bottom: 10px; }

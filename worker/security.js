@@ -17,6 +17,13 @@ export async function requestFingerprint(request, secret) {
   return sha256(`${secret}\n${ip}\n${agent}`);
 }
 
+export async function reactionFingerprint(token, secret) {
+  const value = String(token || '');
+  if (!/^[a-zA-Z0-9-]{20,80}$/.test(value)) throw new HttpError(400, '访客标识格式不正确。');
+  if (!secret) throw new HttpError(503, '点赞功能尚未完成配置。');
+  return sha256(`note-reaction\n${secret}\n${value}`);
+}
+
 export async function verifyTurnstile(token, request, env) {
   if (isDevelopment(env)) {
     if (!token) throw new HttpError(400, '请完成人机验证。');
