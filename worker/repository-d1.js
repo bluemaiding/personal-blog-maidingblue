@@ -137,6 +137,14 @@ export class D1Repository {
     };
   }
 
+  async listNoteMonths() {
+    const rows = await this.database.prepare(
+      `SELECT substr(noted_on, 1, 7) AS month, COUNT(*) AS count
+       FROM notes GROUP BY month ORDER BY month DESC`,
+    ).all();
+    return rows.results.map(row => ({ month: row.month, count: Number(row.count) }));
+  }
+
   async createNote({ content, mood, notedOn, notedTime, now }) {
     const item = { id: crypto.randomUUID(), content, mood, notedOn, notedTime, createdAt: now, updatedAt: now };
     await this.database.prepare(

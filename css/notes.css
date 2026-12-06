@@ -5,6 +5,24 @@
 .notes-heading h1 { margin-top: 12px; color: var(--ink); font-family: var(--display-font); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 600; }
 .notes-heading p { margin-top: 14px; color: var(--muted); line-height: 1.8; }
 .notes-count { padding: 8px 13px; color: var(--ink); background: var(--apricot); border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; white-space: nowrap; }
+.notes-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 30px; align-items: start; }
+.notes-content { min-width: 0; }
+.time-directory {
+  position: sticky; top: 112px; max-height: calc(100vh - 132px); overflow-y: auto;
+  padding: 12px 10px 12px 0; scrollbar-width: thin;
+}
+.time-directory h2 { margin-bottom: 12px; color: var(--ink); font-family: var(--display-font); font-size: 1.12rem; font-weight: 600; }
+.time-directory nav { display: grid; gap: 4px; }
+.time-directory a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 9px; color: var(--muted); border-radius: 8px;
+  text-decoration: none; font-size: .78rem; white-space: nowrap;
+}
+.time-directory a:hover { color: var(--ink); background: var(--apricot); }
+.time-directory a.active { color: white; background: var(--accent-strong); }
+.time-directory a span:last-child { opacity: .76; font-size: .72rem; }
+.time-directory-loading { color: var(--muted); font-size: .8rem; }
+.notes-month { scroll-margin-top: 110px; }
 .notes-wall { margin-top: 40px; display: flex; flex-direction: column; gap: 34px; }
 .notes-month-header {
   display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px;
@@ -79,12 +97,21 @@
 .admin-note-empty { margin-top: 14px; padding: 22px; color: var(--muted); background: var(--paper); border: 1px dashed var(--line); border-radius: 12px; text-align: center; font-size: .84rem; }
 
 @media (max-width: 1024px) {
+  .notes-layout { grid-template-columns: 145px minmax(0, 1fr); gap: 22px; }
   .notes-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
   .notes-main { padding: 132px 20px 46px; }
   .notes-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .notes-layout { grid-template-columns: 1fr; gap: 0; }
+  .time-directory {
+    position: static; max-height: 190px; margin-top: 24px; padding: 14px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .time-directory h2 { margin-bottom: 10px; }
+  .time-directory nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .time-directory a { padding: 8px; }
   .notes-wall { margin-top: 28px; }
   .notes-month-grid { grid-template-columns: 1fr; }
   .note-card, .note-card:nth-child(n) { transform: none; }

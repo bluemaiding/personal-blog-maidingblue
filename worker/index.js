@@ -30,6 +30,11 @@ async function handleApi(request, env, ctx, url) {
     return json(await repository.listPublicMessages(pagination));
   }
 
+  if (path === '/api/notes/months') {
+    requireMethod(request, 'GET');
+    return json({ months: await repository.listNoteMonths() });
+  }
+
   if (path === '/api/notes') {
     requireMethod(request, 'GET');
     const pagination = readPagination(url, { defaultLimit: 50, maxLimit: 100 });

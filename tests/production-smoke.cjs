@@ -34,6 +34,9 @@ async function getJson(base, path) {
     const notes = await getJson(base, '/api/notes?limit=50&offset=0');
     assert.equal(notes.response.status, 200);
     assert(Array.isArray(notes.data.notes));
+    const monthDirectory = await getJson(base, '/api/notes/months');
+    assert.equal(monthDirectory.response.status, 200);
+    assert(Array.isArray(monthDirectory.data.months));
     const unauthorizedNote = await fetch(base + '/api/admin/notes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Origin: base },

@@ -55,9 +55,19 @@
             <span class="notes-count" id="notesCount">正在数便签…</span>
         </header>
 
-        <section class="notes-wall" id="notesWall" aria-label="碎碎念便签墙"></section>
-        <p class="notes-empty" id="notesEmpty" role="status">正在把便签贴到墙上…</p>
-        <button type="button" class="notes-load-more" id="notesLoadMore" hidden>再看一些</button>
+        <div class="notes-layout">
+            <aside class="time-directory" aria-label="时间目录">
+                <h2>时间目录</h2>
+                <nav id="notesDirectory" aria-label="按月份跳转">
+                    <span class="time-directory-loading">正在读取月份…</span>
+                </nav>
+            </aside>
+            <div class="notes-content">
+                <section class="notes-wall" id="notesWall" aria-label="碎碎念便签墙"></section>
+                <p class="notes-empty" id="notesEmpty" role="status">正在把便签贴到墙上…</p>
+                <button type="button" class="notes-load-more" id="notesLoadMore" hidden>再看一些</button>
+            </div>
+        </div>
     </main>
 
     <script src="js/main.js"></script>
