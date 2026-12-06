@@ -58,6 +58,7 @@ async function cleanup() {
     assert(await admin.locator('#noteForm').isVisible());
     assert(await admin.locator('#noteDate').inputValue());
     assert(await admin.locator('#noteTime').inputValue());
+    assert(await admin.locator('#noteMood').evaluate(element => element.checkValidity()));
 
     async function addNote(date, time, mood, content) {
       await admin.locator('#noteDate').fill(date);
@@ -69,7 +70,7 @@ async function cleanup() {
     }
 
     await addNote('2026-12-01', '18:30', '开心', marker);
-    await addNote('2026-11-30', '07:45', '疲惫', `${marker} 第二张便签`);
+    await addNote('2026-11-30', '07:45', '', `${marker} 第二张便签`);
     await addNote('2026-11-29', '23:05', '平静', `${marker} 第三张便签`);
     if (screenshotDir) await admin.screenshot({ path: path.join(screenshotDir, 'notes-admin.png'), fullPage: true });
     await wall.goto(`${base}/notes.html`, { waitUntil: 'domcontentloaded' });
@@ -82,6 +83,8 @@ async function cleanup() {
     assert.match(await firstCard.innerText(), /开心/);
     assert.equal(await firstCard.locator('img').count(), 0);
     assert.equal(await wall.evaluate(() => window.__noteUnsafe), undefined);
+    const moodlessCard = wall.locator('.note-card', { hasText: `${marker} 第二张便签` });
+    assert.equal(await moodlessCard.locator('.note-card-mood').count(), 0);
     if (screenshotDir) await wall.screenshot({ path: path.join(screenshotDir, 'notes-wall-desktop.png'), fullPage: true });
     console.log('PASS publishing shows date, mood and inert text on the sticky-note wall');
 
