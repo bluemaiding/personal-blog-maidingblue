@@ -21,10 +21,13 @@
       year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
     }).format(new Date(`${note.notedOn}T00:00:00Z`));
     date.textContent = formattedDate + (note.notedTime ? ` · ${note.notedTime}` : '');
-    const mood = document.createElement('span');
-    mood.className = 'note-card-mood';
-    mood.textContent = note.mood;
-    meta.append(date, mood);
+    meta.append(date);
+    if (note.mood) {
+      const mood = document.createElement('span');
+      mood.className = 'note-card-mood';
+      mood.textContent = note.mood;
+      meta.append(mood);
+    }
     const content = document.createElement('div');
     content.className = 'note-card-content';
     content.textContent = note.content;

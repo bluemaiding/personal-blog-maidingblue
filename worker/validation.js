@@ -48,7 +48,6 @@ export function validateNote(payload) {
   if (length(content) > NOTE_LIMITS.content) {
     throw new InputError(`碎碎念最多 ${NOTE_LIMITS.content} 个字符。`);
   }
-  if (!mood) throw new InputError('请填写当时的心情。');
   if (length(mood) > NOTE_LIMITS.mood) {
     throw new InputError(`心情最多 ${NOTE_LIMITS.mood} 个字符。`);
   }

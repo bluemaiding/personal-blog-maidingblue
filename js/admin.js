@@ -221,10 +221,13 @@
     const date = document.createElement('time');
     date.dateTime = note.notedOn;
     date.textContent = note.notedOn + (note.notedTime ? ` ${note.notedTime}` : '');
-    const mood = document.createElement('span');
-    mood.className = 'admin-badge';
-    mood.textContent = note.mood;
-    meta.append(date, mood);
+    meta.append(date);
+    if (note.mood) {
+      const mood = document.createElement('span');
+      mood.className = 'admin-badge';
+      mood.textContent = note.mood;
+      meta.append(mood);
+    }
     const content = document.createElement('div');
     content.className = 'admin-note-item-content';
     content.textContent = note.content;

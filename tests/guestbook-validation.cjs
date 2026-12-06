@@ -33,7 +33,7 @@ test('notes require real dates, times, moods and bounded plain text', () => {
   });
   assert.deepEqual(note, { content: '今天也值得记录。', mood: '平静', notedOn: '2026-12-05', notedTime: '18:30' });
   assert.throws(() => validation.validateNote({ content: '', mood: '平静', notedOn: '2026-12-05', notedTime: '18:30' }), /不能为空/);
-  assert.throws(() => validation.validateNote({ content: 'test', mood: '', notedOn: '2026-12-05', notedTime: '18:30' }), /心情/);
+  assert.equal(validation.validateNote({ content: 'test', mood: '', notedOn: '2026-12-05', notedTime: '18:30' }).mood, '');
   assert.throws(() => validation.validateNote({ content: 'test', mood: '平静', notedOn: '2026-02-30', notedTime: '18:30' }), /有效日期/);
   assert.throws(() => validation.validateNote({ content: 'test', mood: '平静', notedOn: 'not-a-date', notedTime: '18:30' }), /YYYY-MM-DD/);
   assert.throws(() => validation.validateNote({ content: 'test', mood: '平静', notedOn: '2026-12-05', notedTime: '25:00' }), /HH:MM/);

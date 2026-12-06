@@ -97,8 +97,17 @@ Static preview is enough for reading pages. The public guestbook and visit count
 - New messages are always `pending`. Only `approved` messages appear publicly. Admin actions use a bearer token, and the admin page stores it only in `sessionStorage`.
 - Production submission requires Turnstile. Rate-limit fingerprints use `IP_HASH_SALT`; raw IP addresses are never written to D1. Message HTML is rendered with `textContent`, not `innerHTML`.
 - `/admin.html` is deliberately absent from public navigation but is not a secret URL; every admin API still requires `ADMIN_TOKEN`.
-- The admin page also creates, edits and deletes owner-authored sticky notes on `notes.html`. Notes have a real `noted_on` date, optional legacy `noted_time` (required for new notes), a mood and plain-text content; publishing requires the admin token and never Turnstile because visitors cannot write notes.
+- The admin page also creates, edits and deletes owner-authored sticky notes on `notes.html`. Notes have a real `noted_on` date, optional legacy `noted_time` (required for new notes), an optional mood and plain-text content; publishing requires the admin token and never Turnstile because visitors cannot write notes. Empty moods render no mood pill, which is used by confirmed historical imports.
 - The admin page exports all messages and sticky notes as versioned JSON (version 2). For a future self-hosted server, keep the API routes and SQL schema, replace the D1 repository with a Node/SQLite or PostgreSQL adapter, and import that JSON.
+
+### Confirmed Historical Note Import
+`scripts/import-notes.ps1` imports a user-confirmed JSON file with `count` and a `notes` array. Each note needs `sourceReviewId`, `sourceCommentId`, `notedOn`, `notedTime` and `content`; imported notes use an empty mood. Run it in a visible PowerShell window:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/import-notes.ps1 -InputPath "C:\path\to\confirmed-notes-import.json"
+```
+
+The admin password is hidden and never saved. Before posting, the script fetches all existing public notes and skips exact content/date/time matches. It stops rather than retrying an uncertain request; rerunning the same command resumes safely. Progress is written to `.publisher-state/netease-import-report.json`. The source JSON remains outside the repository unless the user explicitly chooses to archive it.
 
 ### Windows Sticky-Note GUI
 Double-click `写碎碎念.cmd` in the repository root. It launches `scripts/notes_gui.py` with Python 3 and Tkinter, without third-party Python packages. The GUI accepts server URL, admin password, date, time, mood and content, then calls `POST /api/admin/notes`; successful notes are public immediately and do not require a Git commit or site rebuild.
