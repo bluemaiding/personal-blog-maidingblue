@@ -21,7 +21,8 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
     await check('Every category is directly visible, including empty categories', async () => {
       assert.equal(await page.locator('#page-articles .category-dropdown').count(), 0);
       assert.equal(await page.locator('.category-tab[data-cat="碎碎念"]').count(), 0);
-      for (const category of [...new Set(articles.map(a => a.category)), '杂文', '技术性文档']) {
+      assert.equal(await page.locator('.category-tab[data-cat="技术性文档"]').count(), 0);
+      for (const category of [...new Set(articles.map(a => a.category)), '杂文']) {
         assert(await page.locator('.category-tab').filter({ hasText: new RegExp('^' + category + '$') }).isVisible());
       }
       await expectArticles(() => true);
