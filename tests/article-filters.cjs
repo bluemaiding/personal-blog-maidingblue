@@ -18,11 +18,12 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
     const articles = await page.evaluate(() => BLOG_ARTICLES);
     const visibleUrls = () => page.locator('#postsList .article-item').evaluateAll(items => items.map(item => item.getAttribute('href')).sort());
     const expectArticles = async predicate => assert.deepEqual(await visibleUrls(), articles.filter(predicate).map(a => a.url).sort());
-    await check('Every category is directly visible, including empty categories', async () => {
+    await check('Every category is directly visible', async () => {
       assert.equal(await page.locator('#page-articles .category-dropdown').count(), 0);
       assert.equal(await page.locator('.category-tab[data-cat="碎碎念"]').count(), 0);
       assert.equal(await page.locator('.category-tab[data-cat="技术性文档"]').count(), 0);
-      for (const category of [...new Set(articles.map(a => a.category)), '杂文']) {
+      assert.equal(await page.locator('.category-tab[data-cat="杂文"]').count(), 0);
+      for (const category of new Set(articles.map(a => a.category))) {
         assert(await page.locator('.category-tab').filter({ hasText: new RegExp('^' + category + '$') }).isVisible());
       }
       await expectArticles(() => true);
@@ -70,12 +71,6 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
         assert.equal(await page.locator('#articleForm').inputValue(), 'all');
         assert.equal(await page.locator('.category-tab.active').getAttribute('data-cat'), 'all');
       });
-      await check('Empty category shows an honest empty state', async () => {
-        await page.locator('.category-tab[data-cat="杂文"]').click();
-        await expectArticles(a => a.category === '杂文');
-        assert.equal(await page.locator('#postsList .articles-empty').count(), articles.some(a => a.category === '杂文') ? 0 : 1);
-        await page.getByRole('button', { name: '重置筛选' }).click();
-      });
       await check('Selections survive leaving and returning to the archive', async () => {
         await page.locator('#articleLanguage').selectOption('en');
         await page.locator('#navLinks [data-page="home"]').click();
@@ -87,7 +82,7 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
         await check('All categories and filters remain visible at ' + width + 'px', async () => {
           assert(await page.locator('#articleLanguage').isVisible());
           assert(await page.locator('#articleForm').isVisible());
-          assert(await page.locator('.category-tab[data-cat="杂文"]').isVisible());
+          assert(await page.locator('.category-tab[data-cat="学术性论文"]').isVisible());
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         });
       }
