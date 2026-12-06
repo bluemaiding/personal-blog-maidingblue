@@ -35,13 +35,21 @@ async function cleanup() {
     assert.equal(await wall.locator('.site-footer-admin').getAttribute('href'), '/admin.html');
     console.log('PASS public notes page, active navigation and empty state');
 
-    for (const route of ['/', '/about.html', '/projects.html', '/posts/article-67.html']) {
+    for (const route of ['/', '/about.html', '/projects.html']) {
       await wall.goto(base + route, { waitUntil: 'domcontentloaded' });
       const link = wall.locator('.nav-links a', { hasText: '碎碎念' });
       await link.waitFor();
       assert.match(await link.getAttribute('href'), /notes\.html$/);
     }
-    console.log('PASS notes navigation on home, about, projects and reading pages');
+    console.log('PASS notes navigation on home, about and projects');
+
+    await wall.goto(`${base}/posts/article-67`, { waitUntil: 'domcontentloaded' });
+    await wall.locator('.article-toc').waitFor();
+    assert.match(await wall.locator('.article-meta').innerText(), /随笔/);
+    assert.doesNotMatch(await wall.locator('.article-meta').innerText(), /碎碎念/);
+    assert.equal(await wall.locator('.nav-links a', { hasText: '碎碎念' }).count(), 0);
+    assert.doesNotMatch(await wall.locator('.article-toc').innerText(), /碎碎念/);
+    console.log('PASS article 67 is an essay without notes navigation or category group');
 
     await admin.goto(`${base}/admin.html`, { waitUntil: 'domcontentloaded' });
     await admin.locator('#adminToken').fill(adminToken);

@@ -178,7 +178,6 @@ document.querySelectorAll('.section').forEach(section => {
 const SITE_NAV = [
     ['首页', 'index.html'],
     ['文章', 'index.html#articles'],
-    ['碎碎念', 'notes.html'],
     ['Wiki', 'index.html#wiki'],
     ['纪念', 'memory.html'],
     ['项目', 'projects.html'],

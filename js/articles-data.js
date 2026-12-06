@@ -6,7 +6,7 @@ const BLOG_ARTICLES = [
     "title": "关于给自己做加减法的一点思考",
     "sourceFormat": "markdown",
     "year": "2026",
-    "category": "碎碎念",
+    "category": "随笔",
     "lang": "zh",
     "classical": false,
     "url": "posts/article-67.html",
