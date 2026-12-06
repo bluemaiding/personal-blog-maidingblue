@@ -11,6 +11,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply bluemaiding-blog --remote",
     "test": "node --test tests/guestbook-validation.cjs tests/guestbook-security.cjs",
     "test:api": "node tests/guestbook-api.cjs",
+    "test:notes": "node tests/notes-api.cjs",
+    "test:notes-ui": "node tests/notes-ui.cjs",
     "test:ui": "node tests/guestbook-ui.cjs",
     "test:footer": "node tests/site-footer-ui.cjs",
     "test:production": "node tests/production-smoke.cjs"

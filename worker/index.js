@@ -1,7 +1,7 @@
 import { D1Repository } from './repository-d1.js';
 import { HttpError, assertSameOrigin, json, readJson, requireMethod } from './http.js';
 import { hasVisitCookie, isDevelopment, requestFingerprint, requireAdmin, verifyTurnstile, visitCookie } from './security.js';
-import { readMessageStatus, readPagination, validateMessage } from './validation.js';
+import { readMessageStatus, readPagination, validateMessage, validateNote } from './validation.js';
 
 async function handleApi(request, env, ctx, url) {
   const repository = new D1Repository(env.DB);
@@ -28,6 +28,12 @@ async function handleApi(request, env, ctx, url) {
   if (path === '/api/messages' && request.method === 'GET') {
     const pagination = readPagination(url);
     return json(await repository.listPublicMessages(pagination));
+  }
+
+  if (path === '/api/notes') {
+    requireMethod(request, 'GET');
+    const pagination = readPagination(url, { defaultLimit: 50, maxLimit: 100 });
+    return json(await repository.listNotes(pagination));
   }
 
   if (path === '/api/messages' && request.method === 'POST') {
@@ -79,6 +85,33 @@ async function handleApi(request, env, ctx, url) {
     return json({ ok: true });
   }
 
+  if (path === '/api/admin/notes') {
+    requireMethod(request, 'POST');
+    assertSameOrigin(request);
+    await requireAdmin(request, env);
+    const payload = validateNote(await readJson(request));
+    const item = await repository.createNote({ ...payload, now: new Date().toISOString() });
+    return json({ note: item }, 201);
+  }
+
+  const noteRoute = path.match(/^\/api\/admin\/notes\/([0-9a-fA-F-]{36})$/);
+  if (noteRoute && request.method === 'PATCH') {
+    assertSameOrigin(request);
+    await requireAdmin(request, env);
+    const payload = validateNote(await readJson(request));
+    const updated = await repository.updateNote(noteRoute[1], { ...payload, now: new Date().toISOString() });
+    if (!updated) throw new HttpError(404, '这条碎碎念不存在或已被删除。');
+    return json({ ok: true });
+  }
+
+  if (noteRoute && request.method === 'DELETE') {
+    assertSameOrigin(request);
+    await requireAdmin(request, env);
+    const deleted = await repository.deleteNote(noteRoute[1]);
+    if (!deleted) throw new HttpError(404, '这条碎碎念不存在或已被删除。');
+    return json({ ok: true });
+  }
+
   if (path === '/api/admin/export') {
     requireMethod(request, 'GET');
     await requireAdmin(request, env);
@@ -89,7 +122,7 @@ async function handleApi(request, env, ctx, url) {
     });
   }
 
-  if (path === '/api/messages' || messageRoute) {
+  if (path === '/api/messages' || messageRoute || noteRoute) {
     throw new HttpError(405, '请求方法不支持。');
   }
   throw new HttpError(404, '接口不存在。');

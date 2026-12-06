@@ -31,6 +31,16 @@ async function getJson(base, path) {
     assert.equal(messages.response.status, 200);
     assert(Array.isArray(messages.data.messages));
 
+    const notes = await getJson(base, '/api/notes?limit=50&offset=0');
+    assert.equal(notes.response.status, 200);
+    assert(Array.isArray(notes.data.notes));
+    const unauthorizedNote = await fetch(base + '/api/admin/notes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: base },
+      body: JSON.stringify({ content: 'Never stored.', mood: 'test', notedOn: '2026-12-05' }),
+    });
+    assert.equal(unauthorizedNote.status, 401);
+
     const admin = await getJson(base, '/api/admin/messages?status=pending');
     assert.equal(admin.response.status, 401);
 
@@ -68,7 +78,7 @@ async function getJson(base, path) {
     assert.equal(repeat.status, 200);
     assert.doesNotMatch(repeat.headers.get('set-cookie') || '', /mb_visit=1/);
     await repeat.text();
-    console.log(`PASS ${base}: health, stats, messages, auth, Turnstile, private assets and visit cookie`);
+    console.log(`PASS ${base}: health, stats, messages, notes, auth, Turnstile, private assets and visit cookie`);
   }
   console.log('All production smoke checks passed without creating a message.');
 })().catch(error => {

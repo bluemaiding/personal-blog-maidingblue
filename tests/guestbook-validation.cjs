@@ -27,6 +27,18 @@ test('blank messages, control characters and malformed payloads are rejected', (
   assert.throws(() => validation.validateMessage(null), /格式不正确/);
 });
 
+test('notes require real dates, moods and bounded plain text', () => {
+  const note = validation.validateNote({
+    content: '  今天也值得记录。  ', mood: ' 平静 ', notedOn: '2026-12-05',
+  });
+  assert.deepEqual(note, { content: '今天也值得记录。', mood: '平静', notedOn: '2026-12-05' });
+  assert.throws(() => validation.validateNote({ content: '', mood: '平静', notedOn: '2026-12-05' }), /不能为空/);
+  assert.throws(() => validation.validateNote({ content: 'test', mood: '', notedOn: '2026-12-05' }), /心情/);
+  assert.throws(() => validation.validateNote({ content: 'test', mood: '平静', notedOn: '2026-02-30' }), /有效日期/);
+  assert.throws(() => validation.validateNote({ content: 'test', mood: '平静', notedOn: 'not-a-date' }), /YYYY-MM-DD/);
+  assert.throws(() => validation.validateNote({ content: 'test', mood: '太'.repeat(13), notedOn: '2026-12-05' }), /心情最多/);
+});
+
 test('pagination is bounded and statuses are explicit', () => {
   const url = new URL('https://example.test/api/messages?limit=20&offset=40');
   assert.deepEqual(validation.readPagination(url), { limit: 20, offset: 40 });

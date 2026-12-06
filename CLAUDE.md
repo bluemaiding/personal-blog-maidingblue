@@ -14,6 +14,9 @@ index.html          — Home + 单页应用(SPA)：文章/项目/联系 为 #pag
                        Wiki 为 #page-wiki 区段（导航「Wiki」），直达 #wiki，正文走 #wiki/<slug>
 about.html          — 关于页（独立页，使用 css/style.css + js/main.js）
 projects.html       — 项目页（独立页）
+notes.html          — 碎碎念便签墙（独立页）：公开日期、心情和纯文本内容，数据来自 D1
+css/notes.css       — 便签墙、管理页便签编辑器与紧凑列表样式
+js/notes.js         — 公开便签墙加载、分页与安全 DOM 渲染
 css/style.css       — about / projects / 文章详情页 的样式
 css/garden.css      — 全站共享视觉层（浅绿/浅橙底色、蓝色文字、纸页卡片、常驻导航）；
                        index/memory 直接加载，style.css 通过 @import 加载；旧样式包在 legacy 层
@@ -94,7 +97,8 @@ Static preview is enough for reading pages. The public guestbook and visit count
 - New messages are always `pending`. Only `approved` messages appear publicly. Admin actions use a bearer token, and the admin page stores it only in `sessionStorage`.
 - Production submission requires Turnstile. Rate-limit fingerprints use `IP_HASH_SALT`; raw IP addresses are never written to D1. Message HTML is rendered with `textContent`, not `innerHTML`.
 - `/admin.html` is deliberately absent from public navigation but is not a secret URL; every admin API still requires `ADMIN_TOKEN`.
-- The admin page exports all messages and counters as versioned JSON. For a future self-hosted server, keep the API routes and SQL schema, replace the D1 repository with a Node/SQLite or PostgreSQL adapter, and import that JSON.
+- The admin page also creates, edits and deletes owner-authored sticky notes on `notes.html`. Notes have a real `noted_on` date, a mood and plain-text content; publishing requires the admin token and never Turnstile because visitors cannot write notes.
+- The admin page exports all messages and sticky notes as versioned JSON (version 2). For a future self-hosted server, keep the API routes and SQL schema, replace the D1 repository with a Node/SQLite or PostgreSQL adapter, and import that JSON.
 
 ### Full Local Preview and Tests
 ```bash
@@ -106,7 +110,9 @@ npm run dev                     # http://127.0.0.1:8787
 npm test                        # Validation and security tests
 npm run db:migrate:local
 npm run test:api               # Requires npm run dev on port 3000
+npm run test:notes             # Sticky-note CRUD, validation and portable export
 npm run test:ui                # Also requires Chrome; optional BLOG_SCREENSHOT_DIR
+npm run test:notes-ui          # Publish/edit/delete notes and verify desktop/mobile walls
 npm run test:footer            # Shared footer on every page type, including mobile and memory gallery
 ```
 

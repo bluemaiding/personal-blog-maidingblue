@@ -12,12 +12,27 @@
   const empty = document.getElementById('adminEmpty');
   const status = document.getElementById('adminStatus');
   const loadMore = document.getElementById('adminLoadMore');
+  const noteForm = document.getElementById('noteForm');
+  const noteDate = document.getElementById('noteDate');
+  const noteMood = document.getElementById('noteMood');
+  const noteContent = document.getElementById('noteContent');
+  const noteSubmit = document.getElementById('noteSubmit');
+  const noteSubmitLabel = document.getElementById('noteSubmitLabel');
+  const noteCancel = document.getElementById('noteCancel');
+  const noteStatus = document.getElementById('noteStatus');
+  const noteList = document.getElementById('adminNoteList');
+  const noteEmpty = document.getElementById('adminNoteEmpty');
+  const noteLoadMore = document.getElementById('adminNoteLoadMore');
+  const noteComposerHint = document.getElementById('noteComposerHint');
   const sessionKey = 'bluemaidingAdminToken';
   const statusLabels = { pending: '待审核', approved: '已公开', rejected: '已撤下' };
 
   let token = '';
   let offset = 0;
   let loading = false;
+  let noteOffset = 0;
+  let noteLoading = false;
+  let editingNoteId = '';
 
   try { token = sessionStorage.getItem(sessionKey) || ''; } catch { /* Keep the token in memory only. */ }
 
@@ -56,6 +71,8 @@
     app.hidden = true;
     login.hidden = false;
     list.replaceChildren();
+    noteList.replaceChildren();
+    resetNoteForm();
   }
 
   function messageElement(message) {
@@ -159,6 +176,138 @@
     }
   }
 
+  function today() {
+    const date = new Date();
+    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+    return date.toISOString().slice(0, 10);
+  }
+
+  function resetNoteForm() {
+    editingNoteId = '';
+    noteForm.reset();
+    noteDate.value = today();
+    noteSubmitLabel.textContent = '贴到便签墙';
+    noteCancel.hidden = true;
+    noteComposerHint.textContent = '新便签会按这里选择的日期公开显示。';
+    setStatus(noteStatus, '');
+  }
+
+  function editNote(note) {
+    editingNoteId = note.id;
+    noteDate.value = note.notedOn;
+    noteMood.value = note.mood;
+    noteContent.value = note.content;
+    noteSubmitLabel.textContent = '保存修改';
+    noteCancel.hidden = false;
+    noteComposerHint.textContent = `正在编辑 ${note.notedOn} 的便签。`;
+    setStatus(noteStatus, '');
+    noteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    noteContent.focus({ preventScroll: true });
+  }
+
+  function noteElement(note) {
+    const article = document.createElement('article');
+    article.className = 'admin-note-item';
+    article.dataset.noteId = note.id;
+    const meta = document.createElement('div');
+    meta.className = 'admin-note-item-meta';
+    const date = document.createElement('time');
+    date.dateTime = note.notedOn;
+    date.textContent = note.notedOn;
+    const mood = document.createElement('span');
+    mood.className = 'admin-badge';
+    mood.textContent = note.mood;
+    meta.append(date, mood);
+    const content = document.createElement('div');
+    content.className = 'admin-note-item-content';
+    content.textContent = note.content;
+    const actions = document.createElement('div');
+    actions.className = 'admin-note-item-actions';
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'admin-button secondary';
+    edit.textContent = '编辑';
+    edit.addEventListener('click', () => editNote(note));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'admin-button danger';
+    remove.textContent = '删除';
+    remove.addEventListener('click', async () => {
+      if (!window.confirm('确定永久删除这条碎碎念吗？此操作无法恢复。')) return;
+      remove.disabled = true;
+      try {
+        await api(`/api/admin/notes/${note.id}`, { method: 'DELETE' });
+        await loadNotes({ reset: true });
+        setStatus(noteStatus, '碎碎念已删除。', 'success');
+      } catch (error) {
+        setStatus(noteStatus, error.message, 'error');
+      } finally {
+        remove.disabled = false;
+      }
+    });
+    actions.append(edit, remove);
+    article.append(meta, content, actions);
+    return article;
+  }
+
+  async function loadNotes({ reset = false } = {}) {
+    if (noteLoading) return;
+    noteLoading = true;
+    noteLoadMore.disabled = true;
+    if (reset) {
+      noteOffset = 0;
+      noteList.replaceChildren();
+      noteEmpty.hidden = false;
+      noteEmpty.textContent = '正在读取碎碎念…';
+    }
+    try {
+      const { data } = await api(`/api/notes?limit=100&offset=${noteOffset}`);
+      data.notes.forEach(note => noteList.append(noteElement(note)));
+      noteOffset += data.notes.length;
+      noteEmpty.hidden = noteOffset > 0;
+      noteEmpty.textContent = noteOffset ? '' : '还没有碎碎念，写下第一张便签吧。';
+      noteLoadMore.hidden = !data.hasMore;
+    } catch (error) {
+      noteEmpty.hidden = false;
+      noteEmpty.textContent = error.message;
+      noteLoadMore.hidden = true;
+    } finally {
+      noteLoading = false;
+      noteLoadMore.disabled = false;
+    }
+  }
+
+  noteForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    noteSubmit.disabled = true;
+    noteSubmitLabel.textContent = editingNoteId ? '正在保存…' : '正在贴上去…';
+    setStatus(noteStatus, '');
+    const payload = {
+      notedOn: noteDate.value,
+      mood: noteMood.value,
+      content: noteContent.value,
+    };
+    try {
+      const path = editingNoteId ? `/api/admin/notes/${editingNoteId}` : '/api/admin/notes';
+      await api(path, {
+        method: editingNoteId ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const wasEditing = Boolean(editingNoteId);
+      await loadNotes({ reset: true });
+      resetNoteForm();
+      setStatus(noteStatus, wasEditing ? '修改已保存。' : '碎碎念已经贴到便签墙。', 'success');
+    } catch (error) {
+      setStatus(noteStatus, error.message, 'error');
+    } finally {
+      noteSubmit.disabled = false;
+      noteSubmitLabel.textContent = editingNoteId ? '保存修改' : '贴到便签墙';
+    }
+  });
+  noteCancel.addEventListener('click', resetNoteForm);
+  noteLoadMore.addEventListener('click', () => loadNotes());
+
   async function enter() {
     if (!token) return;
     loginButton.disabled = true;
@@ -169,7 +318,7 @@
       saveToken();
       login.hidden = true;
       app.hidden = false;
-      await loadMessages({ reset: true });
+      await Promise.all([loadMessages({ reset: true }), loadNotes({ reset: true })]);
     } catch (error) {
       setStatus(loginStatus, error.message, 'error');
     } finally {
@@ -209,5 +358,6 @@
     }
   });
 
+  resetNoteForm();
   if (token) enter();
 })();

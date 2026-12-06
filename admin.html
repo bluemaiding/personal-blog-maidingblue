@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
-    <meta name="description" content="Bluemaiding 博客留言管理">
-    <title>留言管理 - Bluemaiding</title>
+    <meta name="description" content="Bluemaiding 博客内容管理">
+    <title>博客管理 - Bluemaiding</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/guestbook.css">
+    <link rel="stylesheet" href="css/notes.css">
     <script src="js/admin.js" defer></script>
 </head>
 <body class="admin-page">
@@ -18,7 +19,8 @@
         <div class="nav-inner">
             <a href="index.html" class="nav-logo">bluemaiding</a>
             <div class="nav-links">
-                <a href="index.html#contact" class="nav-link">返回留言板</a>
+                <a href="notes.html" class="nav-link">便签墙</a>
+                <a href="index.html#contact" class="nav-link">留言板</a>
             </div>
         </div>
     </nav>
@@ -26,8 +28,8 @@
     <main class="admin-main">
         <section class="admin-login" id="adminLogin" aria-labelledby="adminLoginTitle">
             <span class="guestbook-kicker">PRIVATE MODERATION</span>
-            <h1 id="adminLoginTitle">留言管理</h1>
-            <p>输入管理密码后，可以公开、撤下或删除留言，并导出完整数据。密码只保留在当前标签页。</p>
+            <h1 id="adminLoginTitle">博客管理</h1>
+            <p>输入管理密码后，可以发布碎碎念、审核留言并导出完整数据。密码只保留在当前标签页。</p>
             <form id="adminLoginForm">
                 <div>
                     <label for="adminToken">管理密码</label>
@@ -41,28 +43,74 @@
         <section id="adminApp" aria-labelledby="adminTitle" hidden>
             <div class="admin-heading">
                 <div>
-                    <span class="guestbook-kicker">GUESTBOOK MODERATION</span>
-                    <h1 id="adminTitle">留言管理</h1>
-                    <p>公开留言会立即出现在博客；撤下后仅保留在数据库中，删除则无法恢复。</p>
+                    <span class="guestbook-kicker">SITE NOTEBOOK</span>
+                    <h1 id="adminTitle">博客管理</h1>
+                    <p>写下自己的碎碎念，也照看朋友们留下的每一句话。</p>
                 </div>
             </div>
-            <div class="admin-toolbar" aria-label="留言管理工具">
-                <label for="adminFilter">显示
-                    <select id="adminFilter">
-                        <option value="pending">待审核</option>
-                        <option value="approved">已公开</option>
-                        <option value="rejected">已撤下</option>
-                        <option value="">全部留言</option>
-                    </select>
-                </label>
-                <button type="button" class="admin-button secondary" id="adminRefresh">刷新</button>
-                <button type="button" class="admin-button secondary" id="adminExport">导出数据</button>
-                <button type="button" class="admin-button secondary admin-logout" id="adminLogout">退出管理</button>
-            </div>
-            <p class="guestbook-status admin-status" id="adminStatus" role="status" hidden></p>
-            <div class="admin-list" id="adminList"></div>
-            <p class="admin-empty" id="adminEmpty">正在读取留言…</p>
-            <button type="button" class="guestbook-load-more" id="adminLoadMore" hidden>加载更多</button>
+
+            <section class="admin-notes-section" id="notes" aria-labelledby="notesAdminTitle">
+                <div class="admin-section-heading">
+                    <h2 id="notesAdminTitle">写一张碎碎念</h2>
+                    <p>保存后会立即出现在公开便签墙；日期可以补记，心情和内容随时可以修改。</p>
+                </div>
+                <form class="note-composer" id="noteForm">
+                    <div class="note-composer-meta">
+                        <label for="noteDate">日期
+                            <input id="noteDate" type="date" required>
+                        </label>
+                        <label for="noteMood">心情
+                            <input id="noteMood" list="noteMoods" maxlength="12" placeholder="平静、开心、疲惫…" required>
+                        </label>
+                    </div>
+                    <datalist id="noteMoods">
+                        <option value="平静"></option>
+                        <option value="开心"></option>
+                        <option value="疲惫"></option>
+                        <option value="兴奋"></option>
+                        <option value="低落"></option>
+                        <option value="若有所思"></option>
+                    </datalist>
+                    <label for="noteContent">内容
+                        <textarea id="noteContent" maxlength="500" placeholder="这一刻想记下什么？" required></textarea>
+                    </label>
+                    <div class="note-composer-footer">
+                        <p id="noteComposerHint">新便签会按这里选择的日期公开显示。</p>
+                        <div class="note-composer-actions">
+                            <button type="button" class="admin-button secondary" id="noteCancel" hidden>取消编辑</button>
+                            <button type="submit" class="admin-button" id="noteSubmit"><span id="noteSubmitLabel">贴到便签墙</span></button>
+                        </div>
+                    </div>
+                    <p class="guestbook-status" id="noteStatus" role="status" hidden></p>
+                </form>
+                <div class="admin-note-list" id="adminNoteList"></div>
+                <p class="admin-note-empty" id="adminNoteEmpty">正在读取碎碎念…</p>
+                <button type="button" class="guestbook-load-more" id="adminNoteLoadMore" hidden>加载更多碎碎念</button>
+            </section>
+
+            <section class="admin-messages-section" aria-labelledby="messagesAdminTitle">
+                <div class="admin-section-heading">
+                    <h2 id="messagesAdminTitle">留言审核</h2>
+                    <p>公开留言会立即出现在博客；撤下后仅保留在数据库中，删除则无法恢复。</p>
+                </div>
+                <div class="admin-toolbar" aria-label="留言管理工具">
+                    <label for="adminFilter">显示
+                        <select id="adminFilter">
+                            <option value="pending">待审核</option>
+                            <option value="approved">已公开</option>
+                            <option value="rejected">已撤下</option>
+                            <option value="">全部留言</option>
+                        </select>
+                    </label>
+                    <button type="button" class="admin-button secondary" id="adminRefresh">刷新留言</button>
+                    <button type="button" class="admin-button secondary" id="adminExport">导出数据</button>
+                    <button type="button" class="admin-button secondary admin-logout" id="adminLogout">退出管理</button>
+                </div>
+                <p class="guestbook-status admin-status" id="adminStatus" role="status" hidden></p>
+                <div class="admin-list" id="adminList"></div>
+                <p class="admin-empty" id="adminEmpty">正在读取留言…</p>
+                <button type="button" class="guestbook-load-more" id="adminLoadMore" hidden>加载更多</button>
+            </section>
         </section>
     </main>
     <script type="module" src="js/site-footer.js"></script>

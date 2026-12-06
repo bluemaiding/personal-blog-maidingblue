@@ -15,6 +15,17 @@ function adminMessage(row) {
   };
 }
 
+function note(row) {
+  return {
+    id: row.id,
+    content: row.content,
+    mood: row.mood,
+    notedOn: row.notedOn,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  };
+}
+
 export class D1Repository {
   constructor(database) {
     this.database = database;
@@ -112,6 +123,40 @@ export class D1Repository {
     ).bind(olderThan).run();
   }
 
+  async listNotes({ limit, offset }) {
+    const rows = await this.database.prepare(
+      `SELECT id, content, mood, noted_on AS notedOn, created_at AS createdAt, updated_at AS updatedAt
+       FROM notes ORDER BY noted_on DESC, created_at DESC, id DESC LIMIT ? OFFSET ?`,
+    ).bind(limit, offset).all();
+    const count = await this.database.prepare('SELECT COUNT(*) AS total FROM notes').first();
+    return {
+      notes: rows.results.map(note),
+      total: Number(count.total),
+      hasMore: offset + rows.results.length < Number(count.total),
+    };
+  }
+
+  async createNote({ content, mood, notedOn, now }) {
+    const item = { id: crypto.randomUUID(), content, mood, notedOn, createdAt: now, updatedAt: now };
+    await this.database.prepare(
+      `INSERT INTO notes (id, content, mood, noted_on, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+    ).bind(item.id, content, mood, notedOn, now, now).run();
+    return item;
+  }
+
+  async updateNote(id, { content, mood, notedOn, now }) {
+    const result = await this.database.prepare(
+      `UPDATE notes SET content = ?, mood = ?, noted_on = ?, updated_at = ? WHERE id = ?`,
+    ).bind(content, mood, notedOn, now, id).run();
+    return Boolean(result.meta.changes);
+  }
+
+  async deleteNote(id) {
+    const result = await this.database.prepare('DELETE FROM notes WHERE id = ?').bind(id).run();
+    return Boolean(result.meta.changes);
+  }
+
   async exportData() {
     const messages = [];
     for (let offset = 0; ; offset += 500) {
@@ -122,12 +167,22 @@ export class D1Repository {
       messages.push(...batch.results.map(adminMessage));
       if (batch.results.length < 500) break;
     }
+    const notes = [];
+    for (let offset = 0; ; offset += 500) {
+      const batch = await this.database.prepare(
+        `SELECT id, content, mood, noted_on AS notedOn, created_at AS createdAt, updated_at AS updatedAt
+         FROM notes ORDER BY noted_on ASC, created_at ASC, id ASC LIMIT 500 OFFSET ?`,
+      ).bind(offset).all();
+      notes.push(...batch.results.map(note));
+      if (batch.results.length < 500) break;
+    }
     const stats = await this.getStats();
     return {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      stats: { ...stats, totalMessages: messages.length },
+      stats: { ...stats, totalMessages: messages.length, totalNotes: notes.length },
       messages,
+      notes,
     };
   }
 }

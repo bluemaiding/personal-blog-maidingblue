@@ -1,0 +1,67 @@
+(() => {
+  'use strict';
+  const wall = document.getElementById('notesWall');
+  if (!wall) return;
+  const empty = document.getElementById('notesEmpty');
+  const count = document.getElementById('notesCount');
+  const loadMore = document.getElementById('notesLoadMore');
+  let offset = 0;
+  let loading = false;
+
+  function noteElement(note) {
+    const article = document.createElement('article');
+    article.className = 'note-card';
+    article.dataset.noteId = note.id;
+    const meta = document.createElement('div');
+    meta.className = 'note-card-meta';
+    const date = document.createElement('time');
+    date.className = 'note-card-date';
+    date.dateTime = note.notedOn;
+    date.textContent = new Intl.DateTimeFormat('zh-CN', {
+      year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+    }).format(new Date(`${note.notedOn}T00:00:00Z`));
+    const mood = document.createElement('span');
+    mood.className = 'note-card-mood';
+    mood.textContent = note.mood;
+    meta.append(date, mood);
+    const content = document.createElement('div');
+    content.className = 'note-card-content';
+    content.textContent = note.content;
+    article.append(meta, content);
+    return article;
+  }
+
+  async function loadNotes({ reset = false } = {}) {
+    if (loading) return;
+    loading = true;
+    loadMore.disabled = true;
+    if (reset) {
+      offset = 0;
+      wall.replaceChildren();
+      empty.hidden = false;
+      empty.textContent = '正在把便签贴到墙上…';
+    }
+    try {
+      const response = await fetch(`/api/notes?limit=50&offset=${offset}`);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || '便签暂时读取失败');
+      data.notes.forEach(note => wall.append(noteElement(note)));
+      offset += data.notes.length;
+      count.textContent = `${data.total} 张便签`;
+      empty.hidden = offset > 0;
+      empty.textContent = offset ? '' : '还没有碎碎念。第一张便签，等你来写。';
+      loadMore.hidden = !data.hasMore;
+    } catch (error) {
+      count.textContent = '暂时未能读取';
+      empty.hidden = false;
+      empty.textContent = error.message;
+      loadMore.hidden = true;
+    } finally {
+      loading = false;
+      loadMore.disabled = false;
+    }
+  }
+
+  loadMore.addEventListener('click', () => loadNotes());
+  loadNotes({ reset: true });
+})();

@@ -7,7 +7,7 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
 const screenshotDir = process.env.BLOG_SCREENSHOT_DIR;
 const routes = [
   '/', '/#articles', '/#wiki', '/#projects', '/#contact',
-  '/about.html', '/projects.html', '/posts/article-67.html', '/memory.html', '/admin.html',
+  '/about.html', '/projects.html', '/notes.html', '/posts/article-67.html', '/memory.html', '/admin.html',
 ];
 
 (async () => {
