@@ -127,7 +127,7 @@ export class D1Repository {
   async listNotes({ limit, offset }) {
     const rows = await this.database.prepare(
       `SELECT id, content, mood, noted_on AS notedOn, noted_time AS notedTime, created_at AS createdAt, updated_at AS updatedAt
-       FROM notes ORDER BY noted_on DESC, created_at DESC, id DESC LIMIT ? OFFSET ?`,
+       FROM notes ORDER BY noted_on DESC, COALESCE(noted_time, '') DESC, created_at DESC, id DESC LIMIT ? OFFSET ?`,
     ).bind(limit, offset).all();
     const count = await this.database.prepare('SELECT COUNT(*) AS total FROM notes').first();
     return {

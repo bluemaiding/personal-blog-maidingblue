@@ -97,7 +97,7 @@ Static preview is enough for reading pages. The public guestbook and visit count
 - New messages are always `pending`. Only `approved` messages appear publicly. Admin actions use a bearer token, and the admin page stores it only in `sessionStorage`.
 - Production submission requires Turnstile. Rate-limit fingerprints use `IP_HASH_SALT`; raw IP addresses are never written to D1. Message HTML is rendered with `textContent`, not `innerHTML`.
 - `/admin.html` is deliberately absent from public navigation but is not a secret URL; every admin API still requires `ADMIN_TOKEN`.
-- The admin page also creates, edits and deletes owner-authored sticky notes on `notes.html`. Notes have a real `noted_on` date, optional legacy `noted_time` (required for new notes), an optional mood and plain-text content; publishing requires the admin token and never Turnstile because visitors cannot write notes. Empty moods render no mood pill, which is used by confirmed historical imports.
+- The admin page also creates, edits and deletes owner-authored sticky notes on `notes.html`. Public notes sort by `noted_on DESC`, then `noted_time DESC`, independently of creation time; the grid reads newest left-to-right across the top row and older notes below. Notes have an optional mood and plain-text content; publishing requires the admin token and never Turnstile because visitors cannot write notes. Empty moods render no mood pill, which is used by confirmed historical imports.
 - The admin page exports all messages and sticky notes as versioned JSON (version 2). For a future self-hosted server, keep the API routes and SQL schema, replace the D1 repository with a Node/SQLite or PostgreSQL adapter, and import that JSON.
 
 ### Confirmed Historical Note Import
@@ -127,6 +127,7 @@ npm run test:api               # Requires npm run dev on port 3000
 npm run test:notes             # Sticky-note CRUD, validation and portable export
 npm run test:ui                # Also requires Chrome; optional BLOG_SCREENSHOT_DIR
 npm run test:notes-ui          # Publish/edit/delete notes and verify desktop/mobile walls
+npm run test:notes-order       # Date/time desc independent of creation order; row-wise visual order
 npm run test:footer            # Shared footer on every page type, including mobile and memory gallery
 ```
 
