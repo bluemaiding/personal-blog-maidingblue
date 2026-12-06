@@ -43,6 +43,7 @@ export function validateNote(payload) {
   const content = text(payload.content);
   const mood = text(payload.mood);
   const notedOn = text(payload.notedOn);
+  const notedTime = text(payload.notedTime);
   if (!content) throw new InputError('碎碎念内容不能为空。');
   if (length(content) > NOTE_LIMITS.content) {
     throw new InputError(`碎碎念最多 ${NOTE_LIMITS.content} 个字符。`);
@@ -58,10 +59,13 @@ export function validateNote(payload) {
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== notedOn) {
     throw new InputError('请选择有效日期。');
   }
+  if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(notedTime)) {
+    throw new InputError('时间格式应为 HH:MM。');
+  }
   if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(content + mood)) {
     throw new InputError('碎碎念包含不支持的控制字符。');
   }
-  return { content, mood, notedOn };
+  return { content, mood, notedOn, notedTime };
 }
 
 export function readPagination(url, { defaultLimit = 20, maxLimit = 50 } = {}) {

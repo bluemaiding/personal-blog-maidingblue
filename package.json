@@ -13,6 +13,8 @@
     "test:api": "node tests/guestbook-api.cjs",
     "test:notes": "node tests/notes-api.cjs",
     "test:notes-ui": "node tests/notes-ui.cjs",
+    "test:gui": "python tests/test_notes_gui.py",
+    "test:gui-api": "python tests/notes-gui-api.py",
     "test:ui": "node tests/guestbook-ui.cjs",
     "test:footer": "node tests/site-footer-ui.cjs",
     "test:production": "node tests/production-smoke.cjs"

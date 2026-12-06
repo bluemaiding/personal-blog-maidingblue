@@ -17,9 +17,10 @@
     const date = document.createElement('time');
     date.className = 'note-card-date';
     date.dateTime = note.notedOn;
-    date.textContent = new Intl.DateTimeFormat('zh-CN', {
+    const formattedDate = new Intl.DateTimeFormat('zh-CN', {
       year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
     }).format(new Date(`${note.notedOn}T00:00:00Z`));
+    date.textContent = formattedDate + (note.notedTime ? ` · ${note.notedTime}` : '');
     const mood = document.createElement('span');
     mood.className = 'note-card-mood';
     mood.textContent = note.mood;

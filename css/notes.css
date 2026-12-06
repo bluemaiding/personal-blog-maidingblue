@@ -54,7 +54,7 @@
 .admin-section-heading h2 { color: var(--ink); font-family: var(--display-font); font-size: 1.45rem; font-weight: 600; }
 .admin-section-heading p { margin-top: 7px; color: var(--muted); font-size: .84rem; line-height: 1.7; }
 .note-composer { display: grid; gap: 14px; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
-.note-composer-meta { display: grid; grid-template-columns: minmax(150px, .7fr) minmax(160px, 1fr); gap: 12px; }
+.note-composer-meta { display: grid; grid-template-columns: minmax(150px, .9fr) minmax(130px, .7fr) minmax(180px, 1.3fr); gap: 12px; }
 .note-composer label { display: grid; gap: 7px; color: var(--ink); font-size: .8rem; font-weight: 600; }
 .note-composer input, .note-composer textarea {
   width: 100%; padding: 11px 13px; color: var(--ink); background: var(--bg-secondary);

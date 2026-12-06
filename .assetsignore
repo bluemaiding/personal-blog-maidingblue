@@ -23,5 +23,6 @@ _gen-data.js
 _gen-wiki.js
 _reading.js
 sync-blog.ps1
+*.cmd
 *.log
 .DS_Store

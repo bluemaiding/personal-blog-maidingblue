@@ -21,6 +21,7 @@ function note(row) {
     content: row.content,
     mood: row.mood,
     notedOn: row.notedOn,
+    notedTime: row.notedTime || null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
@@ -125,7 +126,7 @@ export class D1Repository {
 
   async listNotes({ limit, offset }) {
     const rows = await this.database.prepare(
-      `SELECT id, content, mood, noted_on AS notedOn, created_at AS createdAt, updated_at AS updatedAt
+      `SELECT id, content, mood, noted_on AS notedOn, noted_time AS notedTime, created_at AS createdAt, updated_at AS updatedAt
        FROM notes ORDER BY noted_on DESC, created_at DESC, id DESC LIMIT ? OFFSET ?`,
     ).bind(limit, offset).all();
     const count = await this.database.prepare('SELECT COUNT(*) AS total FROM notes').first();
@@ -136,19 +137,19 @@ export class D1Repository {
     };
   }
 
-  async createNote({ content, mood, notedOn, now }) {
-    const item = { id: crypto.randomUUID(), content, mood, notedOn, createdAt: now, updatedAt: now };
+  async createNote({ content, mood, notedOn, notedTime, now }) {
+    const item = { id: crypto.randomUUID(), content, mood, notedOn, notedTime, createdAt: now, updatedAt: now };
     await this.database.prepare(
-      `INSERT INTO notes (id, content, mood, noted_on, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-    ).bind(item.id, content, mood, notedOn, now, now).run();
+      `INSERT INTO notes (id, content, mood, noted_on, noted_time, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(item.id, content, mood, notedOn, notedTime, now, now).run();
     return item;
   }
 
-  async updateNote(id, { content, mood, notedOn, now }) {
+  async updateNote(id, { content, mood, notedOn, notedTime, now }) {
     const result = await this.database.prepare(
-      `UPDATE notes SET content = ?, mood = ?, noted_on = ?, updated_at = ? WHERE id = ?`,
-    ).bind(content, mood, notedOn, now, id).run();
+      `UPDATE notes SET content = ?, mood = ?, noted_on = ?, noted_time = ?, updated_at = ? WHERE id = ?`,
+    ).bind(content, mood, notedOn, notedTime, now, id).run();
     return Boolean(result.meta.changes);
   }
 
@@ -170,7 +171,7 @@ export class D1Repository {
     const notes = [];
     for (let offset = 0; ; offset += 500) {
       const batch = await this.database.prepare(
-        `SELECT id, content, mood, noted_on AS notedOn, created_at AS createdAt, updated_at AS updatedAt
+        `SELECT id, content, mood, noted_on AS notedOn, noted_time AS notedTime, created_at AS createdAt, updated_at AS updatedAt
          FROM notes ORDER BY noted_on ASC, created_at ASC, id ASC LIMIT 500 OFFSET ?`,
       ).bind(offset).all();
       notes.push(...batch.results.map(note));

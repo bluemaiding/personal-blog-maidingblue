@@ -37,7 +37,7 @@ async function getJson(base, path) {
     const unauthorizedNote = await fetch(base + '/api/admin/notes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Origin: base },
-      body: JSON.stringify({ content: 'Never stored.', mood: 'test', notedOn: '2026-12-05' }),
+      body: JSON.stringify({ content: 'Never stored.', mood: 'test', notedOn: '2026-12-05', notedTime: '18:30' }),
     });
     assert.equal(unauthorizedNote.status, 401);
 
@@ -52,7 +52,7 @@ async function getJson(base, path) {
     assert.equal(noToken.status, 400);
     assert.match((await noToken.json()).error, /人机验证/);
 
-    for (const path of ['/wrangler.jsonc', '/.dev.vars', '/scripts/configure-production-secrets.ps1', '/worker/index.js']) {
+    for (const path of ['/wrangler.jsonc', '/.dev.vars', '/scripts/configure-production-secrets.ps1', '/scripts/notes_gui.py', '/写碎碎念.cmd', '/worker/index.js']) {
       const response = await fetch(base + path);
       assert.equal(response.status, 404, `${path} must not be public`);
     }

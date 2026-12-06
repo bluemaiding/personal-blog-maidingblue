@@ -97,8 +97,13 @@ Static preview is enough for reading pages. The public guestbook and visit count
 - New messages are always `pending`. Only `approved` messages appear publicly. Admin actions use a bearer token, and the admin page stores it only in `sessionStorage`.
 - Production submission requires Turnstile. Rate-limit fingerprints use `IP_HASH_SALT`; raw IP addresses are never written to D1. Message HTML is rendered with `textContent`, not `innerHTML`.
 - `/admin.html` is deliberately absent from public navigation but is not a secret URL; every admin API still requires `ADMIN_TOKEN`.
-- The admin page also creates, edits and deletes owner-authored sticky notes on `notes.html`. Notes have a real `noted_on` date, a mood and plain-text content; publishing requires the admin token and never Turnstile because visitors cannot write notes.
+- The admin page also creates, edits and deletes owner-authored sticky notes on `notes.html`. Notes have a real `noted_on` date, optional legacy `noted_time` (required for new notes), a mood and plain-text content; publishing requires the admin token and never Turnstile because visitors cannot write notes.
 - The admin page exports all messages and sticky notes as versioned JSON (version 2). For a future self-hosted server, keep the API routes and SQL schema, replace the D1 repository with a Node/SQLite or PostgreSQL adapter, and import that JSON.
+
+### Windows Sticky-Note GUI
+Double-click `写碎碎念.cmd` in the repository root. It launches `scripts/notes_gui.py` with Python 3 and Tkinter, without third-party Python packages. The GUI accepts server URL, admin password, date, time, mood and content, then calls `POST /api/admin/notes`; successful notes are public immediately and do not require a Git commit or site rebuild.
+
+The password is used only for the current GUI session and is never written to disk. The launcher and `scripts/` directory are excluded from public assets. `BLOG_NOTES_URL` can override the default server for local development. Run `npm run test:gui` for validation/request unit tests and `npm run test:gui-api` against the local Wrangler preview for a real publish-and-cleanup check.
 
 ### Full Local Preview and Tests
 ```bash

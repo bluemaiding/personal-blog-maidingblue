@@ -42,7 +42,7 @@ async function cleanup() {
 (async () => {
   await cleanup();
   try {
-    const payload = { content: marker, mood: '若有所思', notedOn: '2026-12-05' };
+    const payload = { content: marker, mood: '若有所思', notedOn: '2026-12-05', notedTime: '18:30' };
     const unauthorized = await call('/api/admin/notes', { method: 'POST', body: payload });
     assert.equal(unauthorized.response.status, 401);
     const invalid = await call('/api/admin/notes', {
@@ -59,13 +59,14 @@ async function cleanup() {
 
     const updated = await call(`/api/admin/notes/${id}`, {
       method: 'PATCH',
-      body: { content: `${marker} 已修改`, mood: '平静', notedOn: '2026-01-02' },
+      body: { content: `${marker} 已修改`, mood: '平静', notedOn: '2026-01-02', notedTime: '07:45' },
       admin: true,
     });
     assert.equal(updated.response.status, 200);
     const found = await findNote();
     assert.equal(found.mood, '平静');
     assert.equal(found.notedOn, '2026-01-02');
+    assert.equal(found.notedTime, '07:45');
     assert.match(found.content, /已修改/);
     console.log('PASS note editing updates date, mood and content');
 

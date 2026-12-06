@@ -14,6 +14,7 @@
   const loadMore = document.getElementById('adminLoadMore');
   const noteForm = document.getElementById('noteForm');
   const noteDate = document.getElementById('noteDate');
+  const noteTime = document.getElementById('noteTime');
   const noteMood = document.getElementById('noteMood');
   const noteContent = document.getElementById('noteContent');
   const noteSubmit = document.getElementById('noteSubmit');
@@ -182,10 +183,15 @@
     return date.toISOString().slice(0, 10);
   }
 
+  function currentTime() {
+    return new Date().toTimeString().slice(0, 5);
+  }
+
   function resetNoteForm() {
     editingNoteId = '';
     noteForm.reset();
     noteDate.value = today();
+    noteTime.value = currentTime();
     noteSubmitLabel.textContent = '贴到便签墙';
     noteCancel.hidden = true;
     noteComposerHint.textContent = '新便签会按这里选择的日期公开显示。';
@@ -195,6 +201,7 @@
   function editNote(note) {
     editingNoteId = note.id;
     noteDate.value = note.notedOn;
+    noteTime.value = note.notedTime || '';
     noteMood.value = note.mood;
     noteContent.value = note.content;
     noteSubmitLabel.textContent = '保存修改';
@@ -213,7 +220,7 @@
     meta.className = 'admin-note-item-meta';
     const date = document.createElement('time');
     date.dateTime = note.notedOn;
-    date.textContent = note.notedOn;
+    date.textContent = note.notedOn + (note.notedTime ? ` ${note.notedTime}` : '');
     const mood = document.createElement('span');
     mood.className = 'admin-badge';
     mood.textContent = note.mood;
@@ -284,6 +291,7 @@
     setStatus(noteStatus, '');
     const payload = {
       notedOn: noteDate.value,
+      notedTime: noteTime.value,
       mood: noteMood.value,
       content: noteContent.value,
     };
