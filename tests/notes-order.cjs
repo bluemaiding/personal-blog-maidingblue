@@ -41,6 +41,9 @@ async function cleanup() {
       assert.deepEqual((await cards.allTextContents()).map(text => text.match(/ORDER 测试 [CBA]/)[0]), [
         'ORDER 测试 C', 'ORDER 测试 B', 'ORDER 测试 A',
       ]);
+      assert.deepEqual(await page.locator('.notes-month-header h2').allTextContents(), ['2026 年 1 月', '2025 年 12 月']);
+      assert.deepEqual(await page.locator('.notes-month-count').allTextContents(), ['2 张便签', '1 张便签']);
+      assert.equal(await page.locator('.notes-month').count(), 2);
       const boxes = await Promise.all(['C', 'B', 'A'].map(letter => page.locator('.note-card', { hasText: `ORDER 测试 ${letter}` }).boundingBox()));
       assert(Math.abs(boxes[0].y - boxes[1].y) < 3);
       assert(boxes[0].x < boxes[1].x);
