@@ -27,11 +27,16 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(base, notes_gui.SERVERS[0])
         self.assertEqual(payload, VALID)
 
+    def test_empty_mood_is_allowed(self):
+        _, payload = notes_gui.validate_note_form(
+            notes_gui.SERVERS[0], "test-only-password", "2026-12-06", "18:30", "", "内容",
+        )
+        self.assertEqual(payload["mood"], "")
+
     def test_invalid_inputs(self):
         cases = [
             ("2026-02-30", "18:30", "平静", "内容"),
             ("2026-12-06", "25:00", "平静", "内容"),
-            ("2026-12-06", "18:30", "", "内容"),
             ("2026-12-06", "18:30", "平静", ""),
         ]
         for values in cases:

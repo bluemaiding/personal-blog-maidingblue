@@ -3,14 +3,19 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import threading
 import urllib.error
 import urllib.request
 import webbrowser
 from datetime import datetime
+from pathlib import Path
 from tkinter import Tk, Text, StringVar
 from tkinter import ttk
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from windows_credential import CredentialError, load_credential, save_credential
 
 SERVERS = (
     "https://blog.bluemaiding.workers.dev",
@@ -41,8 +46,6 @@ def validate_note_form(base_url, password, noted_on, noted_time, mood, content):
         raise ValueError("时间格式应为 HH:MM，例如 18:30。")
     mood = mood.strip()
     content = content.strip()
-    if not mood:
-        raise ValueError("请填写心情。")
     if len(mood) > 12:
         raise ValueError("心情最多 12 个字符。")
     if not content:
@@ -93,17 +96,26 @@ class NotesApp:
     BLUE = "#2e6394"
     APRICOT = "#f8dcc3"
 
-    def __init__(self, root):
+    def __init__(self, root, credential_path=None):
         self.root = root
         root.title("碎碎念 · 便签投递")
         root.configure(bg=self.BG)
         root.minsize(570, 720)
         self.server = StringVar(value=os.environ.get("BLOG_NOTES_URL", SERVERS[0]))
         self.password = StringVar()
+        self.credential_path = Path(credential_path) if credential_path else Path(__file__).resolve().parents[1] / ".publisher-state" / "notes-admin-credential.txt"
+        initial_status = "写好后点击“贴到便签墙”，内容会立即公开。"
+        try:
+            saved_password = load_credential(self.credential_path)
+            if saved_password:
+                self.password.set(saved_password)
+                initial_status = "已使用本机保存的管理凭据，无需再次输入密码。"
+        except CredentialError as error:
+            initial_status = str(error)
         self.noted_on = StringVar(value=datetime.now().strftime("%Y-%m-%d"))
         self.noted_time = StringVar(value=datetime.now().strftime("%H:%M"))
         self.mood = StringVar()
-        self.status = StringVar(value="写好后点击“贴到便签墙”，内容会立即公开。")
+        self.status = StringVar(value=initial_status)
         self.configure_styles()
         self.build_ui()
         self.center_window()
@@ -136,7 +148,7 @@ class NotesApp:
         card.pack(fill="both", expand=True)
         ttk.Label(card, text="服务器", style="Card.TLabel").pack(anchor="w")
         ttk.Combobox(card, textvariable=self.server, values=SERVERS).pack(fill="x", pady=(6, 9))
-        ttk.Label(card, text="管理密码（仅用于本次发布，不保存）", style="Card.TLabel").pack(anchor="w")
+        ttk.Label(card, text="管理密码（首次输入一次，之后由本机自动使用）", style="Card.TLabel").pack(anchor="w")
         password_entry = ttk.Entry(card, textvariable=self.password, show="•")
         password_entry.pack(fill="x", pady=(6, 9))
 
@@ -152,7 +164,7 @@ class NotesApp:
         ttk.Entry(time_box, textvariable=self.noted_time, width=10).pack(fill="x", pady=(6, 0), padx=(0, 8))
         ttk.Button(row, text="现在", style="Plain.TButton", command=self.set_now).pack(side="left", pady=(22, 0))
 
-        ttk.Label(card, text="心情", style="Card.TLabel").pack(anchor="w", pady=(10, 0))
+        ttk.Label(card, text="心情（选填）", style="Card.TLabel").pack(anchor="w", pady=(10, 0))
         ttk.Combobox(card, textvariable=self.mood, values=("平静", "开心", "疲惫", "兴奋", "低落", "若有所思")).pack(fill="x", pady=(6, 9))
         heading = ttk.Frame(card, style="Card.TFrame")
         heading.pack(fill="x")
@@ -217,7 +229,12 @@ class NotesApp:
             except Exception:
                 self.root.after(0, lambda: self.finish(False, "发布失败，请检查网络和服务器地址后重试。"))
             else:
-                self.root.after(0, lambda: self.finish(True, "已经贴到便签墙，线上页面现在就能看到。"))
+                warning = ""
+                try:
+                    save_credential(password, self.credential_path)
+                except CredentialError:
+                    warning = " 但本机凭据保存失败，下次请重新输入密码。"
+                self.root.after(0, lambda: self.finish(True, "已经贴到便签墙，线上页面现在就能看到。" + warning))
 
         threading.Thread(target=worker, daemon=True).start()
 

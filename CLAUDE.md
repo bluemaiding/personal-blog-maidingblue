@@ -113,9 +113,9 @@ The admin password is hidden and never saved. Before posting, the script fetches
 Each note has a heart button with a public like count. `POST /api/notes/:id/like` and the same route with `DELETE` toggle the current browser's reaction. A random local browser ID is hashed before storage; no account, raw IP or name is stored. Reactions are idempotent, and deleting a note deletes its reactions. Exported notes include aggregate `likeCount` but never visitor hashes. This is a lightweight guest reaction, not a strict anti-bot election counter.
 
 ### Windows Sticky-Note GUI
-Double-click `写碎碎念.cmd` in the repository root. It launches `scripts/notes_gui.py` with Python 3 and Tkinter, without third-party Python packages. The GUI accepts server URL, admin password, date, time, mood and content, then calls `POST /api/admin/notes`; successful notes are public immediately and do not require a Git commit or site rebuild.
+Double-click `写碎碎念.cmd` in the repository root. It launches `scripts/notes_gui.py` with Python 3 and Tkinter, without third-party Python packages. The GUI accepts server URL, admin password, date, time, optional mood and content, then calls `POST /api/admin/notes`; successful notes are public immediately and do not require a Git commit or site rebuild.
 
-The password is used only for the current GUI session and is never written to disk. The launcher and `scripts/` directory are excluded from public assets. `BLOG_NOTES_URL` can override the default server for local development. Run `npm run test:gui` for validation/request unit tests and `npm run test:gui-api` against the local Wrangler preview for a real publish-and-cleanup check.
+After the first successful publish, `scripts/windows_credential.py` encrypts the admin password with the current Windows user's DPAPI key in `.publisher-state/notes-admin-credential.txt`; later launches reuse it without asking. The file contains ciphertext only and is ignored by Git and public assets. Server-side authentication remains enabled. `BLOG_NOTES_URL` can override the default server for local development. Run `npm run test:gui` for validation and DPAPI unit tests, `npm run test:gui-api` for a real local publish, and `npm run test:gui-full` for empty-mood publishing plus encrypted credential reuse on the next launch.
 
 ### Full Local Preview and Tests
 ```bash

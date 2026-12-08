@@ -16,8 +16,9 @@
     "test:notes-order": "node tests/notes-order.cjs",
     "test:notes-months": "node tests/notes-months.cjs",
     "test:notes-likes": "node tests/notes-likes.cjs",
-    "test:gui": "python tests/test_notes_gui.py",
+    "test:gui": "python tests/test_notes_gui.py && python tests/test_windows_credential.py",
     "test:gui-api": "python tests/notes-gui-api.py",
+    "test:gui-full": "python tests/notes-gui-full.py",
     "test:ui": "node tests/guestbook-ui.cjs",
     "test:footer": "node tests/site-footer-ui.cjs",
     "test:production": "node tests/production-smoke.cjs"

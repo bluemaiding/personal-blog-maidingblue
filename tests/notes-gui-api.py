@@ -29,7 +29,7 @@ def main():
     note_id = None
     try:
         base, payload = notes_gui.validate_note_form(
-            BASE, PASSWORD, "2026-12-06", "18:30", "若有所思", MARKER,
+            BASE, PASSWORD, "2026-12-06", "18:30", "", MARKER,
         )
         result = notes_gui.publish_note(base, PASSWORD, payload)
         note_id = result["note"]["id"]
@@ -38,7 +38,8 @@ def main():
         published = next(note for note in notes if note["id"] == note_id)
         assert published["content"] == MARKER
         assert published["notedTime"] == "18:30"
-        print("PASS GUI publisher sends a real note with date, time, mood and content")
+        assert published["mood"] == ""
+        print("PASS GUI publisher accepts an empty mood with date, time and content")
     finally:
         if note_id:
             delete_note(note_id)
