@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="信息不对称条件下的博弈论 - Bluemaiding">
+    <title>信息不对称条件下的博弈论 - Bluemaiding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <meta name="source-format" content="markdown">
+</head>
+<body class="article-page">
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">bluemaiding</a>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <header class="article-header">
+        <div class="container">
+            <a href="../index.html#articles" class="back-link">← 返回文章列表</a>
+            <h1 class="article-title">信息不对称条件下的博弈论</h1>
+            <div class="article-meta"><span>2026</span><span>·</span><span>随笔</span><span>·</span><span>现代文</span><span>·</span><span>中文</span><span>·</span><span>2750 字</span><span>·</span><span>约 10 分钟</span></div>
+        </div>
+    </header>
+    <article class="article-content">
+<p>这个题目来自 CAC 给我的一次讨论。</p><p>星期三早八，我们聊“取舍”。我原本希望找到一种足够通用的办法：面对两个选项，分别列出成本、收益和约束，再比较哪一个更值得。但很快就会发现，真正难的不是列公式，而是我们对未来的收益、合作方的投入，甚至自己的能力边界，都缺少可靠的信息。</p><p>1996 年诺贝尔经济学奖授予詹姆斯·米尔利斯和威廉·维克里，官方授奖理由是“对不对称信息条件下激励理论的基础性贡献”。这句话放在科研合作、课程作业和 AI 使用上，都比我最初想象的更具体。</p><p>所以，与其问“有没有一个永远正确的选择”，不如先问：<strong>我能否设计一个过程，让信息更可靠地暴露出来？</strong></p><h2 id="一把大问题拆小我究竟在取舍什么">一、把大问题拆小：我究竟在取舍什么</h2><p>“要不要参加大创”“要不要花时间做这个项目”“这段合作还值不值得继续”，表面上都是 A 或 B 的选择，实际上混着几类不同的问题。</p><p>有些是未来收益难以量化，有些是对方是否真正投入无法提前知道，还有些是我对目前的时间与能力判断失真。把这些问题全部装进“值不值”，最后往往只剩焦虑。</p><p>CAC 给我的另一个提醒是量化与替代：做 A 所花的时间，如果拿去做 B，会不会得到更好的收益？但时间只是较容易找到的锚点。导师的指导是否可用、队友是否可靠、一段学习究竟有没有形成能力，都不能简单折算成一个数字。</p><p>因此，我更愿意把取舍看成一个可以逐步修正的过程：先确认目标，再寻找低成本证据，随着新信息出现加注、调整或退出，而不是在起点逼自己一次性判断终局。</p><h2 id="二合作不是猜人用信号和规则减少猜测">二、合作不是猜人：用信号和规则减少猜测</h2><p>以大创为例。如果我知道某位老师课题组成员很多，本人指导时间有限，进去后大概率由研究生或博士生带，那么“要不要加入”就不再只是对方向好坏的判断，还涉及指导方式是否适合我、资源竞争是否激烈，以及我能否稳定投入实验室时间。</p><p>当我估算出，无论搭档是谁，仅靠目前的课程基础和可投入时间都很难承担项目时，我可以选择不参加，同时仍然去了解项目的偏好和需要提前学习的内容。退出一个具体项目，不等于放弃了解这个方向。</p><p>这里最有用的不是继续猜，而是设计一个<strong>低成本、可退出、能够区分类型的测试动作</strong>。</p><p>比如先用两周完成一个最小模块，再明确请求导师给一次具体反馈，或请队友交付一个小任务。真正投入的人通常能给出可操作的意见，也愿意承担相应成本；敷衍的人可能只给空泛鼓励，或者持续回避。这个测试不能证明一个人的全部，但比“我觉得他大概挺靠谱”更接近证据。</p><p>同样，我也可以把“展示真实投入”设计成可验证的定期披露机制：事先约定里程碑，到期看具体交付，连续达成就继续加注，长期没有交付就暂停或退出。关键不在于大家嘴上说“我会认真”，而在于投入可验证、结果有后果。</p><p>这和 BATNA 所强调的外部替代选项并不矛盾。前者治理的是合作内部的隐藏行动，后者提醒我们：谈判之外还有什么选择。两者都在降低被迫接受劣质合作的风险。</p><h2 id="三把视角移到-ai使用频率不等于依赖程度">三、把视角移到 AI：使用频率不等于依赖程度</h2><p>第二篇底稿里，我把这个问题缩小到了 AI：大学生应该怎样决定自己对 AI 的依赖程度？</p><p>中青校媒的一项调查回收了 1032 份有效问卷，98.55% 的受访大学生在学习中使用过 AI。另一项针对 927 名大学生的研究显示，96.44% 的受访者已经使用过生成式 AI，但自评“比较熟悉或非常熟悉”的比例只有 34.63%。</p><p>这说明“用过”和“会用”之间有明显距离。更值得注意的是，在中青校媒调查中，57.07% 的受访者遇到过 AI 答案错误或知识滞后，48.06% 担心过度依赖导致独立思考、解题和写作能力退化，52.71% 认为自己基本清楚使用边界，但有时仍拿不准尺度。</p><p>不过，我也不想把所有使用 AI 的行为都叫作“依赖”。让 AI 整理自己已经理解的资料，和让它代替自己完成尚未掌握的推理，虽然都叫“使用 AI”，对学习的意义却完全不同。每天用它查资料的人，不一定比偶尔让它包办整份作业的人更依赖 AI。</p><p>真正需要具体化的不是“用还是不用”，而是四个边界问题：</p><ol type="1"><li><strong>目标是什么？</strong> 现在主要是在完成任务，还是训练自己的能力？</li><li><strong>什么不能外包？</strong> 哪些步骤正是我需要掌握和练习的内容？</li><li><strong>如何核验？</strong> 我是否有能力检查 AI 给出的答案？</li><li><strong>能否独立迁移？</strong> 离开 AI 后，我能否解释结果，或解决一个类似问题？</li></ol><p>这四个问题比一句“合理使用 AI”更能指导行动。</p><h2 id="四落到电子专业不同任务需要不同的取舍">四、落到电子专业：不同任务需要不同的取舍</h2><p>通用原则到了专业内部，仍然需要继续拆分。数学专业更强调定理推导与证明，电子专业则同时面对原理、参数、工程工具和真实系统。我不能假装一套策略对所有任务都同样有效。</p><h3 id="同步学习">1. 同步学习</h3><p>如果目标是理解原理，并且以后脱离 AI 也能独立完成，那么比较稳妥的做法是让 AI 逐步引导，而不是直接给完整答案；再通过复述、测验和类似题目检查自己是否真的学会。</p><p>时间紧的时候，也可以先看解释，再自己讲一遍，看能不能说服自己，或者直接做作业检验。如果连这一步都省略，只看 AI 给出的答案，得到的可能只是“我看懂了”的错觉。</p><p>对话历史在这里也有价值。如果之前问过滤波器选择，之后再次遇到类似问题，AI 可以根据这段记录意识到这是我的薄弱点。不过，历史记录只是辅助，最终仍要看我能不能独立解决新问题。</p><h3 id="设计作业">2. 设计作业</h3><p>设计任务最能看出取舍的差异。</p><p>最理想的是先读懂实验要求，提出自己的设计思路，再让 AI 参与批评和优化。取的是工程能力，舍的是时间和精力。</p><p>也可以和 AI 一起讨论思路、共同实现，效率更高，但顶层思考已经部分交了出去，遇到系统错误时可能不知道从哪里开始排查。</p><p>再退一步，就是完全让 AI 教我怎么设计，我只负责动手。最极端的情况则是“AI 正在操作你的电脑”，我连过程和结果之间的关系都没有真正看见。</p><p>我不认为这些选择有统一答案。真正需要问的是：我愿不愿意花时间在搞懂这个东西上？</p><p>比如数电实验里的秒表设计。它既是我“理应”掌握的作业，也与我感兴趣的数字电路和正在学习的专业课相关。那么，即使要在模块和错误之间焦头烂额一下午，换一个真正能工作的 PLD 模块，对我仍然是值得的。另一次只为了赶截止日期的任务，选择就可能不同。</p><h3 id="系统集成">3. 系统集成</h3><p>连线、烧录、通信和工具链，常常是课内没有完整教、作业却总会遇到的内容。它们更像基础素养，而不是某一章的知识点。</p><p>我倾向于“要用多少学多少”，但不是被动收藏资料，而是让它立刻进入实践。东搜搜西找找，看起来接触了很多，最后可能什么也没留下；亲手完成一次烧录、定位一次通信错误，反而更容易形成可靠经验。</p><h2 id="五我目前认可的策略">五、我目前认可的策略</h2><p>把合作选择与 AI 使用放在一起看，我目前更认可下面四条，而不是把一大堆名词硬凑成清单。</p><p><strong>第一，先确认目标和非外包环节。</strong> 如果目标是能力增长，就不能把最能形成能力的步骤全部交出去；如果目标是短期完成任务，也要承认效率与训练之间的交换。</p><p><strong>第二，用低成本测试代替空想。</strong> 一个最小模块、一次具体邀约、一道独立完成的类似题，都比反复猜测更有信息量。前提是测试便宜、可退出。</p><p><strong>第三，用里程碑和共同规则持续披露信息。</strong> 到点看什么、达成什么继续、缺少什么退出，都提前说清楚。投入要可验证，规则要有后果。</p><p><strong>第四，把调整当作常态。</strong> 比如一直借助 AI 编程，直到一次考试暴露问题，立刻要求“以后全自己写”可能仍然走不通。更现实的是逐步减少依赖：从照抄答案改成只要提示，自己实现和调试，再根据独立完成的任务继续调整。</p><p>真正有用的不是把所有人都挡在外面，而是设计合适的互动，让信息暴露出来。向内挖约束只是兜底，不是主路。</p><p>这篇文章仍然没有给出一个通用答案。更准确地说，它把“如何取舍”变成了另一个更可行的问题：<strong>如何获得足够可靠的信息，让自己的下一次取舍比这一次更好。</strong></p><hr></hr><h2 id="参考与底稿">参考与底稿</h2><ul><li><a href="https://www.nobelprize.org/prizes/economic-sciences/1996/summary/">1996 年诺贝尔经济学奖官方说明</a>：James A. Mirrlees 与 William Vickrey 因不对称信息条件下的激励理论获奖。</li><li><a href="https://zqb.cyol.com/pc/content/202607/10/content_428016.html">中国青年报·中青校媒：超九成受访大学生将 AI 作为“全能学伴”</a>，2026 年 7 月 10 日。</li><li>于海琴、郭宗新、陈郓花、尹星然、许俊瑶：<a href="https://cjournal.hep.com.cn/1673-1646/CN/10.62756/xbsk.1673-1646.2025109">《大学生使用生成式人工智能的特征、群组差异和潜在问题》</a>，《中北大学学报（社会科学版）》2025 年第 41 卷第 5 期。</li><li>整理底稿：<a href="https://nova.yuque.com/ghxd00/pxeuoa/gm840wcyr6g336oz">《信息不对称条件下的博弈论》</a> 与 <a href="https://nova.yuque.com/ghxd00/pxeuoa/egg8as3v6yxuo3dy">《早期科研汇报 vol2-向星宇》</a>。</li></ul>
+
+</article>
+    <div class="article-footer">
+        <div class="container">
+            <a href="../index.html#articles" class="back-link">← 返回文章列表</a>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://github.com/bluemaiding" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+                <a href="https://x.com/bluemaiding" target="_blank" rel="noopener noreferrer" class="footer-link">Twitter</a>
+                <a href="mailto:bluemaiding@126.com" class="footer-link">Email</a>
+            </div>
+            <p class="footer-text">© <span id="year"></span> Bluemaiding · 用 ❤ 和 JavaScript 构建</p>
+            <p class="footer-sub">Hosted on Cloudflare Pages</p>
+        </div>
+    </footer>
+    <button class="back-to-top" id="backToTop" aria-label="返回顶部">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+    <script src="../js/main.js"></script>
+    <script src="../js/article-math.js"></script>
+</body>
+</html>

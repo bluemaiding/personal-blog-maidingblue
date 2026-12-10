@@ -2,6 +2,17 @@
 // 重新生成: node _gen-data.js
 const BLOG_ARTICLES = [
   {
+    "id": 68,
+    "title": "信息不对称条件下的博弈论",
+    "sourceFormat": "markdown",
+    "year": "2026",
+    "category": "随笔",
+    "lang": "zh",
+    "classical": false,
+    "url": "posts/article-68.html",
+    "reading": "2750 字 · 约 10 分钟"
+  },
+  {
     "id": 67,
     "title": "关于给自己做加减法的一点思考",
     "sourceFormat": "markdown",
