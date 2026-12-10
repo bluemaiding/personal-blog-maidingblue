@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 const { run, articleHtml, parseFrontmatter, validateOptions } = require('./content.cjs');
 const hash = buffer => crypto.createHash('sha256').update(buffer).digest('hex');
 const stateDir = root => path.join(root, '.publisher-state');
-const git = (root, ...args) => run('git', ['-c', 'http.proxy=', '-c', 'https.proxy=', ...args], { cwd: root });
+const git = (root, ...args) => run('git', args, { cwd: root });
 function recordFile(root, id) {
   if (!/^[a-f0-9-]{36}$/.test(id)) throw new Error('发布记录无效。');
   return path.join(stateDir(root), id + '.json');
