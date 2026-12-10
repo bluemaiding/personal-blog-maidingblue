@@ -3,7 +3,7 @@ const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
 const { spawn } = require('node:child_process');
-const ARTICLE_CATEGORIES = ['散文', '小说', '作文', '随笔', '杂文', '古诗词', '现代诗', '学术性论文', '技术性文档', '年度总结', '纪念', '碎碎念'];
+const ARTICLE_CATEGORIES = ['散文', '小说', '作文', '随笔', '古诗词', '现代诗', '学术性论文', '年度总结', '纪念'];
 const WIKI_CATEGORIES = [{ value: 'circuits', label: '电子电路' }, { value: 'it', label: '信息技术' }, { value: 'skills', label: '实用技能' }];
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const decode = value => value.replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');

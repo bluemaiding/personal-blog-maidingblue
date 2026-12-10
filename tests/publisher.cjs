@@ -9,7 +9,7 @@ const { saveDraft, pushSaved, readRecord } = require('../publisher/repository.cj
 const source = path.resolve(__dirname, '..');
 const git = (root, ...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', windowsHide: true });
 const upload = (name, text) => ({ name, data: Buffer.from(text).toString('base64') });
-const options = { target: 'article', category: '碎碎念', year: '2026', lang: 'zh', form: '现代文' };
+const options = { target: 'article', category: '随笔', year: '2026', lang: 'zh', form: '现代文' };
 async function fixture(t) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'blog-publisher-test-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
@@ -48,7 +48,7 @@ test('save article only touches its files; retry push never duplicates the post 
   const record = await saveDraft(root, draft);
   assert.equal(record.url, 'posts/article-2.html');
   const html = await fs.readFile(path.join(root, record.url), 'utf8');
-  assert.match(html, /article-math\.js/); assert.match(html, /碎碎念/);
+  assert.match(html, /article-math\.js/); assert.match(html, /随笔/);
   const data = await fs.readFile(path.join(root, 'js/articles-data.js'), 'utf8'); assert.match(data, /新文章/);
   git(root, 'remote', 'set-url', 'origin', path.join(remote, 'missing'));
   await assert.rejects(pushSaved(root, record.id, () => {}));
