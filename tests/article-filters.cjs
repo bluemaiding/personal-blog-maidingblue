@@ -18,6 +18,20 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
     const articles = await page.evaluate(() => BLOG_ARTICLES);
     const visibleUrls = () => page.locator('#postsList .article-item').evaluateAll(items => items.map(item => item.getAttribute('href')).sort());
     const expectArticles = async predicate => assert.deepEqual(await visibleUrls(), articles.filter(predicate).map(a => a.url).sort());
+    const expectAnnualStats = async predicate => {
+      const expected = {};
+      for (const article of articles.filter(predicate)) {
+        const match = article.reading.match(/([\d,]+)\s*(?:字|words)/i);
+        const count = match ? Number(match[1].replace(/,/g, '')) : 0;
+        expected[article.year] = (expected[article.year] || 0) + count;
+      }
+      const actual = await page.locator('.article-group').evaluateAll(groups => groups.map(group => [
+        group.dataset.year,
+        Number(group.querySelector('.article-group-count').dataset.wordCount),
+      ]));
+      const expectedRows = Object.entries(expected).sort((a, b) => Number(b[0]) - Number(a[0]));
+      assert.deepEqual(actual, expectedRows);
+    };
     await check('Every category is directly visible', async () => {
       assert.equal(await page.locator('#page-articles .category-dropdown').count(), 0);
       assert.equal(await page.locator('.category-tab[data-cat="碎碎念"]').count(), 0);
@@ -28,6 +42,7 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
       }
       await expectArticles(() => true);
     });
+    await check('Annual word totals match the full archive', () => expectAnnualStats(() => true));
     // Assert the selector exists before attempting interactions, to fail promptly on the old UI.
     const selectorsReady = await page.locator('#articleLanguage, #articleForm').count() === 2;
     await check('Language and form have independent dropdown options', async () => {
@@ -39,6 +54,7 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:3000';
       await check('English alone excludes every Chinese article', async () => {
         await page.locator('#articleLanguage').selectOption('en');
         await expectArticles(a => a.lang === 'en');
+        await expectAnnualStats(a => a.lang === 'en');
         assert((await page.locator('#articlesSubtitle').innerText()).includes(String(articles.filter(a => a.lang === 'en').length)));
       });
       await check('Chinese alone excludes every English article', async () => {

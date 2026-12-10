@@ -659,6 +659,19 @@ function renderArticles() {
   renderByTime(articles);
 }
 
+function articleWordCount(article) {
+  const match = String(article.reading || '').match(/([\d,]+)\s*(?:字|words)/i);
+  return match ? Number(match[1].replace(/,/g, '')) : 0;
+}
+
+function articleGroupStats(items) {
+  const total = items.reduce((sum, article) => sum + articleWordCount(article), 0);
+  const missing = items.filter(article => !articleWordCount(article)).length;
+  const formatted = new Intl.NumberFormat('zh-CN').format(total);
+  const suffix = missing ? ` · 另有 ${missing} 篇未统计` : '';
+  return `${items.length} 篇 · 共 ${formatted} 字${suffix}`;
+}
+
 function renderByTime(articles) {
   if (!articles.length) { postsList.innerHTML = EMPTY_HINT; return; }
   const groups = {};
@@ -667,10 +680,10 @@ function renderByTime(articles) {
   postsList.innerHTML = `<div class="article-groups">${years.map(year => {
     const items = groups[year];
     const label = year === '2021' ? '2021 及以前' : year;
-    return `<div class="article-group">
+    return `<div class="article-group" data-year="${year}">
         <div class="article-group-header">
           <div class="article-group-year">${label}</div>
-          <div class="article-group-count">${items.length} 篇</div>
+          <div class="article-group-count" data-word-count="${items.reduce((sum, article) => sum + articleWordCount(article), 0)}" title="中文按字、英文按词统计">${articleGroupStats(items)}</div>
         </div>
         <div class="article-items">${items.map(a => articleItemHTML(a, a.category)).join('')}</div>
       </div>`;
